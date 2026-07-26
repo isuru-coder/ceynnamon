@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 export const metadata: Metadata = {
   title: "Contact Ceynnamon",
   description:
-    "Contact Ceynnamon for retail orders, wholesale cinnamon supply, samples, export questions, and brand partnerships."
+    "Contact Ceynnamon for retail orders, wholesale cinnamon supply, samples, export questions, and brand partnerships.",
 };
 
 export default function ContactPage() {
@@ -22,15 +22,23 @@ export default function ContactPage() {
         imagePosition="center"
       />
 
-      <section className="container grid gap-8 pb-20 md:grid-cols-[0.9fr_1.1fr]">
+      <section className="container grid gap-8 py-20 md:grid-cols-[0.9fr_1.1fr]">
         <div className="rounded-md border bg-white p-7 shadow-sm">
-          <h2 className="font-display text-3xl text-cinnamon-900">Contact details</h2>
+          <h2 className="font-display text-3xl text-cinnamon-900">
+            Contact details
+          </h2>
           <div className="mt-6 space-y-5 text-sm text-muted-foreground">
             {[
-              [Mail, "hello@ceynnamon.com"],
-              [Phone, "+94 77 000 0000"],
-              [MapPin, "Colombo, Sri Lanka"],
-              [MessageSquare, "Retail, wholesale, private label, and export inquiries"]
+              [Mail, "info@ceynnamonglobal.com"],
+              [Phone, "+94 765 477 557 / +94 717 402 537"],
+              [
+                MapPin,
+                "No 230, Near Junior School, Yatagala, Uragasmanhandiya, Karandeniya, Sri Lanka",
+              ],
+              [
+                MessageSquare,
+                "Retail, wholesale, private label, and export inquiries",
+              ],
             ].map(([Icon, text]) => (
               <div key={text as string} className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-100 text-cinnamon-800">
@@ -46,7 +54,11 @@ export default function ContactPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Input placeholder="Full name" aria-label="Full name" />
             <Input placeholder="Company" aria-label="Company" />
-            <Input type="email" placeholder="Email address" aria-label="Email address" />
+            <Input
+              type="email"
+              placeholder="Email address"
+              aria-label="Email address"
+            />
             <Input placeholder="Order type" aria-label="Order type" />
           </div>
           <textarea
@@ -54,11 +66,11 @@ export default function ContactPage() {
             placeholder="Tell us about product format, estimated volume, market, packing needs, or retail question."
             aria-label="Message"
           />
-          <Button className="mt-4" type="submit">Send inquiry</Button>
+          <Button className="mt-4" type="submit">
+            Send inquiry
+          </Button>
         </form>
       </section>
     </>
   );
 }
-
-

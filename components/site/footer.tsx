@@ -18,18 +18,42 @@ export function Footer() {
         </div>
         <div className="grid gap-8 sm:grid-cols-[1fr_auto] sm:items-start">
           <div>
-            <p className="text-sm font-semibold text-cinnamon-900">Join the first harvest list</p>
+            <p className="text-sm font-semibold text-cinnamon-900">
+              Join the first harvest list
+            </p>
             <div className="mt-3 flex gap-2">
-              <Input type="email" placeholder="you@example.com" aria-label="Email address" />
+              <Input
+                type="email"
+                placeholder="you@example.com"
+                aria-label="Email address"
+              />
               <Button>Join</Button>
             </div>
           </div>
-          <div className="grid gap-2 text-sm text-muted-foreground">
-            <Link href="/shop" className="hover:text-cinnamon-800">Shop</Link>
-            <Link href="/bulk-supply" className="hover:text-cinnamon-800">Bulk supply</Link>
-            <Link href="/quality-process" className="hover:text-cinnamon-800">Quality and process</Link>
-            <Link href="/contact" className="hover:text-cinnamon-800">Contact</Link>
-            <p className="pt-2">Colombo, Sri Lanka<br />hello@ceynnamon.com</p>
+          <div className="grid max-w-xs gap-2 text-sm text-muted-foreground">
+            <Link href="/shop" className="hover:text-cinnamon-800">
+              Shop
+            </Link>
+            <Link href="/bulk-supply" className="hover:text-cinnamon-800">
+              Bulk supply
+            </Link>
+            <Link href="/quality-process" className="hover:text-cinnamon-800">
+              Quality and process
+            </Link>
+            <Link href="/contact" className="hover:text-cinnamon-800">
+              Contact
+            </Link>
+            <p className="pt-2">
+              No 230, Near Junior School
+              <br />
+              Yatagala, Uragasmanhandiya
+              <br />
+              Karandeniya, Sri Lanka
+              <br />
+              info@ceynnamonglobal.com
+              <br />
+              +94 765 477 557 / +94 717 402 537
+            </p>
           </div>
         </div>
       </div>

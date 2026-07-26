@@ -213,7 +213,7 @@ values
     'storefront',
     '{
       "brandName": "Ceynnamon",
-      "supportEmail": "hello@ceynnamon.com",
+      "supportEmail": "info@ceynnamonglobal.com",
       "origin": "Sri Lanka",
       "defaultCurrency": "USD"
     }'::jsonb,
