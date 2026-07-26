@@ -48,33 +48,34 @@ export default async function Home() {
         eyebrow="Pure Ceylon cinnamon from Sri Lanka"
         title="Ceynnamon"
         copy="A premium Sri Lankan Ceylon cinnamon supplier for clean, fragrant, low-coumarin cinnamon. We serve wellness customers, specialty retailers, tea brands, food makers, and bulk buyers with carefully prepared Sri Lankan cinnamon."
-        imageSrc="/images/ceylon-cinnamon-spices.jpg"
-        imageAlt="Ceylon cinnamon sticks, powder, and cinnamon flowers from Sri Lanka"
+        variant="home"
+        imageSrc="/images/sri-lanka-cinnamomum-verum.jpg"
+        imageAlt="Cinnamomum verum cinnamon trees growing in Sri Lanka"
         imagePosition="center"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg" className="group">
+          <Button asChild size="lg" className="group rounded-full bg-gold-300 px-7 text-cinnamon-900 shadow-[0_18px_40px_rgba(0,0,0,0.18)] hover:bg-gold-100">
             <Link href="/shop">
               Shop retail products
               <ArrowRight className="ml-2 h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
+          <Button asChild size="lg" variant="outline" className="rounded-full border-white/35 bg-white/10 px-7 text-white backdrop-blur hover:bg-white hover:text-cinnamon-900">
             <Link href="/bulk-supply">Request bulk supply</Link>
           </Button>
         </div>
-        <div className="mt-9 grid grid-cols-3 gap-5 border-y border-cinnamon-100 py-5">
+        <div className="mt-10 grid grid-cols-3 gap-5 border-y border-white/20 py-6">
           <div>
-            <p className="font-display text-3xl text-cinnamon-800">100%</p>
-            <p className="text-sm text-muted-foreground">True Ceylon</p>
+            <p className="font-display text-3xl text-gold-300">100%</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cinnamon-50/70">True Ceylon</p>
           </div>
           <div>
-            <p className="font-display text-3xl text-cinnamon-800">LK</p>
-            <p className="text-sm text-muted-foreground">Sri Lankan origin</p>
+            <p className="font-display text-3xl text-gold-300">LK</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cinnamon-50/70">Sri Lankan origin</p>
           </div>
           <div>
-            <p className="font-display text-3xl text-cinnamon-800">B2B</p>
-            <p className="text-sm text-muted-foreground">Export ready</p>
+            <p className="font-display text-3xl text-gold-300">B2B</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cinnamon-50/70">Export ready</p>
           </div>
         </div>
       </PageHero>
@@ -212,5 +213,8 @@ export default async function Home() {
     </>
   );
 }
+
+
+
 
 
