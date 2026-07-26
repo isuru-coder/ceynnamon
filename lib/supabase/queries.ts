@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+﻿import { createClient } from "@/lib/supabase/server";
 import type { Database, Json, Tables, TablesInsert } from "@/lib/supabase/database.types";
 
 type CeynnamonClient = Awaited<ReturnType<typeof createClient>>;
@@ -343,3 +343,10 @@ export async function markOrderPaid(input: MarkOrderPaidInput, client?: Ceynnamo
   if (error) throw error;
   return data as Order;
 }
+
+
+
+
+
+
+

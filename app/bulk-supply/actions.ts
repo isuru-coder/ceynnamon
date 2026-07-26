@@ -1,7 +1,8 @@
-"use server";
+﻿"use server";
 
-import { hasSupabaseEnv } from "@/lib/env";
+import { hasSupabaseAdminEnv, hasSupabaseEnv } from "@/lib/env";
 import { getAdminNotificationEmail, hasEmailEnv, sendEmail } from "@/lib/email";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { submitBulkInquiry } from "@/lib/supabase/queries";
 
 export type BulkInquiryPayload = {
@@ -36,6 +37,21 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#039;");
 }
 
+function errorMessage(error: unknown) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  if (error && typeof error === "object" && "message" in error) {
+    const message = (error as { message?: unknown }).message;
+
+    if (typeof message === "string" && message.trim()) {
+      return message;
+    }
+  }
+
+  return "Could not save the inquiry. Please try again.";
+}
 function validate(payload: BulkInquiryPayload) {
   if (!clean(payload.buyerName)) return "Buyer name is required.";
   if (!clean(payload.email)) return "Email is required.";
@@ -127,7 +143,7 @@ export async function submitBulkInquiryAction(
   }
 
   try {
-    const inquiry = await submitBulkInquiry({
+    const inquiryInput = {
       buyer_name: clean(payload.buyerName),
       company_name: clean(payload.companyName) || null,
       email: clean(payload.email),
@@ -138,7 +154,19 @@ export async function submitBulkInquiryAction(
       packaging_requirement: clean(payload.packagingRequirement) || null,
       delivery_requirement: clean(payload.deliveryRequirement) || null,
       message: clean(payload.message) || null
-    });
+    };
+
+    const inquiry = hasSupabaseAdminEnv()
+      ? await createAdminClient()
+          .from("bulk_inquiries")
+          .insert(inquiryInput as never)
+          .select("*")
+          .single()
+          .then(({ data, error }) => {
+            if (error) throw error;
+            return data;
+          })
+      : await submitBulkInquiry(inquiryInput);
 
     let emailSent = false;
 
@@ -156,12 +184,18 @@ export async function submitBulkInquiryAction(
         : "Inquiry saved. Email is not configured or could not be sent, so the team should follow up from the admin dashboard."
     };
   } catch (error) {
+    console.error("Bulk inquiry save failed", error);
+
     return {
       ok: false,
-      message:
-        error instanceof Error
-          ? error.message
-          : "Could not save the inquiry. Please try again."
+      message: errorMessage(error)
     };
   }
 }
+
+
+
+
+
+
+
