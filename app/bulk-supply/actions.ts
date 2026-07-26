@@ -1,0 +1,167 @@
+"use server";
+
+import { hasSupabaseEnv } from "@/lib/env";
+import { getAdminNotificationEmail, hasEmailEnv, sendEmail } from "@/lib/email";
+import { submitBulkInquiry } from "@/lib/supabase/queries";
+
+export type BulkInquiryPayload = {
+  buyerName: string;
+  companyName: string;
+  email: string;
+  phone: string;
+  country: string;
+  productInterest: string;
+  quantity: string;
+  packagingRequirement: string;
+  deliveryRequirement: string;
+  message: string;
+};
+
+export type BulkInquiryResult = {
+  ok: boolean;
+  message: string;
+  inquiryId?: string;
+};
+
+function clean(value: string) {
+  return value.trim();
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function validate(payload: BulkInquiryPayload) {
+  if (!clean(payload.buyerName)) return "Buyer name is required.";
+  if (!clean(payload.email)) return "Email is required.";
+  if (!clean(payload.country)) return "Country is required.";
+  if (!clean(payload.productInterest)) return "Product interest is required.";
+  if (!clean(payload.quantity)) return "Expected quantity is required.";
+  return null;
+}
+
+function inquiryRows(payload: BulkInquiryPayload) {
+  return [
+    ["Buyer", payload.buyerName],
+    ["Company", payload.companyName || "Not provided"],
+    ["Email", payload.email],
+    ["Phone / WhatsApp", payload.phone || "Not provided"],
+    ["Country", payload.country],
+    ["Product", payload.productInterest],
+    ["Expected quantity", payload.quantity],
+    ["Packaging", payload.packagingRequirement || "To discuss"],
+    ["Delivery / export", payload.deliveryRequirement || "To discuss"],
+    ["Message", payload.message || "No additional message"]
+  ];
+}
+
+function tableHtml(payload: BulkInquiryPayload) {
+  return `<table cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:14px">${inquiryRows(payload)
+    .map(
+      ([label, value]) =>
+        `<tr><td style="border:1px solid #eadfd5;font-weight:bold;color:#5b2f21;width:170px">${escapeHtml(label)}</td><td style="border:1px solid #eadfd5;color:#2c1812">${escapeHtml(value)}</td></tr>`
+    )
+    .join("")}</table>`;
+}
+
+async function sendInquiryEmails(payload: BulkInquiryPayload, inquiryId: string) {
+  if (!hasEmailEnv()) {
+    return false;
+  }
+
+  const adminEmail = getAdminNotificationEmail();
+  const customerHtml = `
+    <div style="font-family:Arial,sans-serif;color:#2c1812">
+      <h1 style="font-family:Georgia,serif;color:#5b2f21">We received your Ceynnamon bulk inquiry</h1>
+      <p>Thank you for contacting Ceynnamon. Our team will review your product, quantity, packaging, and export requirements before replying with the next step.</p>
+      ${tableHtml(payload)}
+      <p style="margin-top:20px;color:#6d5b52">Inquiry reference: ${escapeHtml(inquiryId)}</p>
+    </div>`;
+  const adminHtml = `
+    <div style="font-family:Arial,sans-serif;color:#2c1812">
+      <h1 style="font-family:Georgia,serif;color:#5b2f21">New Ceynnamon bulk inquiry</h1>
+      ${tableHtml(payload)}
+      <p style="margin-top:20px;color:#6d5b52">Inquiry ID: ${escapeHtml(inquiryId)}</p>
+    </div>`;
+
+  await Promise.all([
+    sendEmail({
+      to: clean(payload.email),
+      subject: "Ceynnamon received your bulk inquiry",
+      html: customerHtml,
+      replyTo: adminEmail
+    }),
+    sendEmail({
+      to: adminEmail,
+      subject: `New bulk inquiry: ${clean(payload.productInterest)}`,
+      html: adminHtml,
+      replyTo: clean(payload.email)
+    })
+  ]);
+
+  return true;
+}
+
+export async function submitBulkInquiryAction(
+  payload: BulkInquiryPayload
+): Promise<BulkInquiryResult> {
+  const validationError = validate(payload);
+
+  if (validationError) {
+    return {
+      ok: false,
+      message: validationError
+    };
+  }
+
+  if (!hasSupabaseEnv()) {
+    return {
+      ok: false,
+      message: "Supabase is not configured. Add Supabase environment variables to save inquiries."
+    };
+  }
+
+  try {
+    const inquiry = await submitBulkInquiry({
+      buyer_name: clean(payload.buyerName),
+      company_name: clean(payload.companyName) || null,
+      email: clean(payload.email),
+      phone: clean(payload.phone) || null,
+      country: clean(payload.country),
+      product_interest: clean(payload.productInterest),
+      quantity: clean(payload.quantity),
+      packaging_requirement: clean(payload.packagingRequirement) || null,
+      delivery_requirement: clean(payload.deliveryRequirement) || null,
+      message: clean(payload.message) || null
+    });
+
+    let emailSent = false;
+
+    try {
+      emailSent = await sendInquiryEmails(payload, inquiry.id);
+    } catch {
+      emailSent = false;
+    }
+
+    return {
+      ok: true,
+      inquiryId: inquiry.id,
+      message: emailSent
+        ? "Inquiry saved. Confirmation and admin notification emails were sent."
+        : "Inquiry saved. Email is not configured or could not be sent, so the team should follow up from the admin dashboard."
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Could not save the inquiry. Please try again."
+    };
+  }
+}

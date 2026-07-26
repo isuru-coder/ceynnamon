@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Avenir Next", "Inter", "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --background: 38 47% 98%;
+  --foreground: 20 37% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 37% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 37% 13%;
+  --primary: 21 57% 28%;
+  --primary-foreground: 38 47% 96%;
+  --secondary: 35 44% 91%;
+  --secondary-foreground: 21 46% 22%;
+  --muted: 38 31% 93%;
+  --muted-foreground: 24 16% 39%;
+  --accent: 43 52% 78%;
+  --accent-foreground: 21 46% 22%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 32 28% 86%;
+  --input: 32 28% 86%;
+  --ring: 21 57% 28%;
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(251, 246, 241, 0.94), rgba(255, 255, 255, 0.88) 24rem),
+    radial-gradient(circle at top left, rgba(216, 185, 106, 0.16), transparent 32rem),
+    radial-gradient(circle at 85% 18%, rgba(102, 122, 93, 0.07), transparent 26rem),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #dfc0a3;
+  color: #2c1812;
+}

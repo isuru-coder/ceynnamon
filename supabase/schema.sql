@@ -1,0 +1,8 @@
+-- Ceynnamon uses ordered Supabase migration files as the source of truth.
+-- Run the files in supabase/migrations in filename order:
+--
+-- 1. 202607250001_create_ecommerce_schema.sql
+-- 2. 202607250002_seed_ceynnamon_content.sql
+--
+-- This file is intentionally kept as a pointer so the older starter schema
+-- does not conflict with the canonical ecommerce tables.
