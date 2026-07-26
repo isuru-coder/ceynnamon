@@ -14,8 +14,14 @@ export function hasSupabaseAdminEnv() {
   );
 }
 
+function normalizeSupabaseUrl(url: string) {
+  return url.trim().replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+}
+
 export function getSupabaseEnv() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL)
+    : undefined;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
@@ -26,7 +32,9 @@ export function getSupabaseEnv() {
 }
 
 export function getSupabaseAdminEnv() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL)
+    : undefined;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !serviceRoleKey) {

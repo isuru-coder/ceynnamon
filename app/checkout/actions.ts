@@ -10,12 +10,13 @@ import {
   type PayHereFormFields
 } from "@/lib/payhere";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/database.types";
 
 export type CheckoutPayload = {
   customer: CheckoutCustomer;
   shippingAddress: ShippingAddress;
-  items: CartItem[];
+  items?: CartItem[];
   notes?: string;
 };
 
@@ -49,10 +50,6 @@ function splitName(name: string) {
 }
 
 function validatePayload(payload: CheckoutPayload) {
-  if (!payload.items.length) {
-    return "Add at least one retail product before checkout.";
-  }
-
   if (!clean(payload.customer.name) || !clean(payload.customer.email)) {
     return "Customer name and email are required.";
   }
@@ -69,19 +66,22 @@ function validatePayload(payload: CheckoutPayload) {
     return "Shipping country is required.";
   }
 
-  if (
-    payload.items.some(
-      (item) =>
-        item.quantity < 1 ||
-        item.product.price === null ||
-        item.product.productType === "bulk"
-    )
-  ) {
-    return "Only retail products with a valid price can be paid online.";
-  }
-
   return null;
 }
+
+type CheckoutCartItem = {
+  quantity: number;
+  product: {
+    id: string;
+    name: string;
+    slug: string;
+    short_description: string;
+    product_type: "retail" | "bulk" | "both";
+    price: number | null;
+    currency: string;
+    is_active: boolean;
+  } | null;
+};
 
 export async function createCheckoutOrder(payload: CheckoutPayload): Promise<CheckoutResult> {
   const validationError = validatePayload(payload);
@@ -112,32 +112,54 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
   }
 
   try {
-    const supabase = createAdminClient();
-    const payHere = getPayHereConfig();
-    const requestedSlugs = payload.items.map((item) => item.product.slug);
-    const quantities = new Map(
-      payload.items.map((item) => [item.product.slug, item.quantity])
-    );
+    const authSupabase = await createClient();
+    const {
+      data: { user }
+    } = await authSupabase.auth.getUser();
 
-    const { data: products, error: productsError } = await supabase
-      .from("products")
-      .select("id, name, slug, short_description, product_type, price, currency, is_active")
-      .in("slug", requestedSlugs)
-      .eq("is_active", true);
-
-    if (productsError) {
-      throw productsError;
-    }
-
-    if (!products || products.length !== requestedSlugs.length) {
+    if (!user) {
       return {
         ok: false,
-        message: "One or more cart products are no longer available."
+        persisted: false,
+        message: "Please sign in before checkout so your cart can be saved securely."
       };
     }
 
-    const invalidProduct = products.find(
-      (product) => product.product_type === "bulk" || product.price === null
+    const supabase = createAdminClient();
+    const payHere = getPayHereConfig();
+
+    const { data: cart, error: cartError } = await supabase
+      .from("carts")
+      .select(
+        "id, items:cart_items(quantity, product:products(id, name, slug, short_description, product_type, price, currency, is_active))"
+      )
+      .eq("user_id", user.id)
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (cartError) {
+      throw cartError;
+    }
+
+    const cartItems = ((cart?.items ?? []) as CheckoutCartItem[]).filter(
+      (item): item is CheckoutCartItem & { product: NonNullable<CheckoutCartItem["product"]> } =>
+        Boolean(item.product)
+    );
+
+    if (!cartItems.length) {
+      return {
+        ok: false,
+        message: "Add at least one retail product before checkout."
+      };
+    }
+
+    const invalidProduct = cartItems.find(
+      (item) =>
+        item.quantity < 1 ||
+        !item.product.is_active ||
+        item.product.product_type === "bulk" ||
+        item.product.price === null
     );
 
     if (invalidProduct) {
@@ -147,6 +169,10 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
       };
     }
 
+    const products = cartItems.map((item) => item.product);
+    const quantities = new Map(
+      cartItems.map((item) => [item.product.slug, item.quantity])
+    );
     const currency = products[0]?.currency ?? payHere.currency;
     const mixedCurrency = products.some((product) => product.currency !== currency);
 
@@ -185,6 +211,7 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
     const { error: orderError } = await supabase.from("orders").insert({
       id: orderId,
       order_number: orderNumber,
+      user_id: user.id,
       customer_name: clean(payload.customer.name),
       customer_email: clean(payload.customer.email),
       customer_phone: clean(payload.customer.phone),

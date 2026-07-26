@@ -1,8 +1,11 @@
 import Link from "next/link";
-import { Menu, UserRound } from "lucide-react";
+import { Menu } from "lucide-react";
 import { CartButton } from "@/components/commerce/cart-button";
+import { AuthStatus } from "@/components/site/auth-status";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { Button } from "@/components/ui/button";
+import { hasSupabaseEnv } from "@/lib/env";
+import { createClient } from "@/lib/supabase/server";
 
 const navItems = [
   { href: "/shop", label: "Shop" },
@@ -13,7 +16,18 @@ const navItems = [
   { href: "/contact", label: "Contact" }
 ];
 
-export function Header() {
+export async function Header() {
+  let initialUser = null;
+
+  if (hasSupabaseEnv()) {
+    const supabase = await createClient();
+    const {
+      data: { user }
+    } = await supabase.auth.getUser();
+
+    initialUser = user ? { id: user.id, email: user.email } : null;
+  }
+
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-xl">
       <div className="container flex h-20 items-center justify-between gap-5">
@@ -31,9 +45,7 @@ export function Header() {
           <Button variant="ghost" size="icon" aria-label="Open menu" className="lg:hidden">
             <Menu className="h-5 w-5" />
           </Button>
-          <Button variant="ghost" size="icon" aria-label="Account">
-            <UserRound className="h-5 w-5" />
-          </Button>
+          <AuthStatus initialUser={initialUser} />
           <CartButton />
         </div>
       </div>

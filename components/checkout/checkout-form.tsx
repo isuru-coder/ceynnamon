@@ -26,7 +26,7 @@ const emptyShippingAddress: ShippingAddress = {
 };
 
 export function CheckoutForm() {
-  const { items, subtotal, currency } = useCart();
+  const { items, subtotal, currency, isSyncing } = useCart();
   const payHereFormRef = useRef<HTMLFormElement>(null);
   const [customer, setCustomer] = useState(emptyCustomer);
   const [shippingAddress, setShippingAddress] = useState(emptyShippingAddress);
@@ -36,6 +36,7 @@ export function CheckoutForm() {
 
   const canCheckout =
     items.length > 0 &&
+    !isSyncing &&
     !items.some((item) => item.product.price === null || item.product.productType === "bulk");
   const shippingLabel = "Confirmed after review";
   const total = subtotal;
@@ -56,7 +57,6 @@ export function CheckoutForm() {
       const checkoutResult = await createCheckoutOrder({
         customer,
         shippingAddress,
-        items,
         notes
       });
 
@@ -80,9 +80,9 @@ export function CheckoutForm() {
           Confirm your Ceynnamon order.
         </h1>
         <p className="mt-5 text-lg leading-8 text-muted-foreground">
-          Your cart is stored in this browser before checkout. Submit your
-          customer and shipping details so Ceynnamon can prepare the order and
-          confirm shipping.
+          Checkout is protected by Supabase Auth. Your cart is saved to your
+          customer account before payment, then Ceynnamon prepares the order and
+          confirms shipping.
         </p>
       </div>
 
@@ -268,6 +268,12 @@ export function CheckoutForm() {
               {result && !result.ok ? (
                 <p className="mt-4 rounded-md border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
                   {result.message}
+                </p>
+              ) : null}
+
+              {isSyncing ? (
+                <p className="mt-4 rounded-md bg-gold-100 px-4 py-3 text-sm text-cinnamon-900">
+                  Saving your cart to your Ceynnamon account...
                 </p>
               ) : null}
 

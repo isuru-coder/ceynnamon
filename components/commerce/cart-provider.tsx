@@ -6,16 +6,25 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode
 } from "react";
+import {
+  getAuthenticatedCartAction,
+  mergeAuthenticatedCartAction,
+  replaceAuthenticatedCartAction
+} from "@/app/cart/actions";
 import type { CartItem, CartProduct } from "@/lib/commerce/types";
+import { createClient } from "@/lib/supabase/client";
 
 const CART_STORAGE_KEY = "ceynnamon-cart";
 
 type CartContextValue = {
   items: CartItem[];
   isOpen: boolean;
+  isAuthenticated: boolean;
+  isSyncing: boolean;
   itemCount: number;
   subtotal: number;
   currency: string;
@@ -45,10 +54,103 @@ function readStoredCart() {
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(readStoredCart);
   const [isOpen, setIsOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const hasHydratedUserCart = useRef(false);
+  const isLoadingUserCart = useRef(false);
 
   useEffect(() => {
+    let isMounted = true;
+    const supabase = createClient();
+
+    async function loadUserCart() {
+      if (isLoadingUserCart.current) {
+        return;
+      }
+
+      isLoadingUserCart.current = true;
+      const {
+        data: { user }
+      } = await supabase.auth.getUser();
+
+      if (!isMounted) {
+        isLoadingUserCart.current = false;
+        return;
+      }
+
+      if (!user) {
+        setIsAuthenticated(false);
+        hasHydratedUserCart.current = false;
+        isLoadingUserCart.current = false;
+        return;
+      }
+
+      setIsAuthenticated(true);
+      setIsSyncing(true);
+
+      try {
+        const localItems = readStoredCart();
+        const result = localItems.length
+          ? await mergeAuthenticatedCartAction(localItems)
+          : await getAuthenticatedCartAction();
+
+        if (isMounted && result.authenticated) {
+          setItems(result.items);
+          window.localStorage.removeItem(CART_STORAGE_KEY);
+          hasHydratedUserCart.current = true;
+        }
+      } finally {
+        isLoadingUserCart.current = false;
+        if (isMounted) {
+          setIsSyncing(false);
+        }
+      }
+    }
+
+    void loadUserCart();
+
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        void loadUserCart();
+        return;
+      }
+
+      setIsAuthenticated(false);
+      hasHydratedUserCart.current = false;
+      setItems(readStoredCart());
+    });
+
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      window.localStorage.removeItem(CART_STORAGE_KEY);
+      return;
+    }
+
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-  }, [items]);
+  }, [isAuthenticated, items]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !hasHydratedUserCart.current) {
+      return;
+    }
+
+    setIsSyncing(true);
+    const syncTimer = window.setTimeout(() => {
+      replaceAuthenticatedCartAction(items).finally(() => setIsSyncing(false));
+    }, 250);
+
+    return () => {
+      window.clearTimeout(syncTimer);
+    };
+  }, [isAuthenticated, items]);
 
   const addItem = useCallback((product: CartProduct, quantity = 1) => {
     if (product.price === null || product.productType === "bulk") {
@@ -104,6 +206,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return {
       items,
       isOpen,
+      isAuthenticated,
+      isSyncing,
       itemCount,
       subtotal,
       currency: items[0]?.product.currency ?? "USD",
@@ -114,7 +218,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
       removeItem,
       clearCart
     };
-  }, [addItem, clearCart, isOpen, items, removeItem, updateQuantity]);
+  }, [
+    addItem,
+    clearCart,
+    isAuthenticated,
+    isOpen,
+    isSyncing,
+    items,
+    removeItem,
+    updateQuantity
+  ]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

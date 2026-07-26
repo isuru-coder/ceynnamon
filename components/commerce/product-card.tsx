@@ -9,7 +9,7 @@ import type { StorefrontProduct } from "@/lib/commerce/types";
 
 export function ProductCard({ product }: { product: StorefrontProduct }) {
   return (
-    <Card className="group overflow-hidden border-cinnamon-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-premium">
+    <Card className="group flex h-full flex-col overflow-hidden border-cinnamon-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-premium">
       <Link href={`/shop/${product.slug}`} className="block">
         <div className="relative aspect-[4/3] overflow-hidden bg-cinnamon-50">
           <Image
@@ -27,9 +27,9 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
           ) : null}
         </div>
       </Link>
-      <CardContent className="p-5">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-500">
+      <CardContent className="flex flex-1 flex-col p-5">
+        <div className="grid grid-cols-[1fr_auto] items-start gap-3">
+          <p className="min-h-8 text-xs font-semibold uppercase tracking-[0.16em] text-gold-500">
             {product.category}
           </p>
           <p className="whitespace-nowrap rounded-full bg-cinnamon-50 px-3 py-1 text-sm font-semibold text-cinnamon-800">
@@ -44,7 +44,7 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
           {product.shortDescription}
         </p>
-        <div className="mt-6 grid gap-2">
+        <div className="mt-auto grid gap-2 pt-6">
           <AddToCartButton product={product} className="w-full" />
           <Button asChild className="w-full" variant="secondary">
             <Link href={`/shop/${product.slug}`}>

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 export function CartPageClient() {
-  const { items, itemCount, subtotal, currency, clearCart } = useCart();
+  const { items, itemCount, subtotal, currency, clearCart, isAuthenticated, isSyncing } = useCart();
 
   return (
     <section className="container py-14 md:py-20">
@@ -20,8 +20,9 @@ export function CartPageClient() {
           Review your cinnamon order.
         </h1>
         <p className="mt-5 text-lg leading-8 text-muted-foreground">
-          Your cart is saved in this browser until checkout. Adjust quantities
-          before sending your order details to Ceynnamon.
+          {isAuthenticated
+            ? "Your cart is saved to your Ceynnamon account. Adjust quantities before checkout."
+            : "Your cart is saved in this browser while you shop. You will sign in or create an account before checkout."}
         </p>
       </div>
 
@@ -51,6 +52,11 @@ export function CartPageClient() {
                   <span className="font-medium">Calculated after details</span>
                 </div>
               </div>
+              {isSyncing ? (
+                <p className="mt-5 rounded-md bg-gold-100 px-4 py-3 text-sm text-cinnamon-900">
+                  Saving cart to your account...
+                </p>
+              ) : null}
               <Button asChild className="mt-6 w-full">
                 <Link href="/checkout">
                   Continue to checkout
