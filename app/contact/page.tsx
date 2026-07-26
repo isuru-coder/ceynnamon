@@ -4,6 +4,13 @@ import { PageHero } from "@/components/commerce/page-hero";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+const contactAddress =
+  "No 230, Near Junior School, Yatagala, Uragasmanhandiya, Karandeniya, Sri Lanka";
+const locationCoordinates = "6.342694,80.100472";
+const encodedLocation = encodeURIComponent(locationCoordinates);
+const googleMapsEmbedUrl = `https://www.google.com/maps?q=${encodedLocation}&output=embed`;
+const googleMapsLink = `https://www.google.com/maps/search/?api=1&query=${encodedLocation}`;
+
 export const metadata: Metadata = {
   title: "Contact Ceynnamon",
   description:
@@ -31,23 +38,36 @@ export default function ContactPage() {
             {[
               [Mail, "info@ceynnamonglobal.com"],
               [Phone, "+94 765 477 557 / +94 717 402 537"],
-              [
-                MapPin,
-                "No 230, Near Junior School, Yatagala, Uragasmanhandiya, Karandeniya, Sri Lanka",
-              ],
+              [MapPin, contactAddress],
               [
                 MessageSquare,
                 "Retail, wholesale, private label, and export inquiries",
               ],
             ].map(([Icon, text]) => (
-              <div key={text as string} className="flex items-center gap-3">
+              <div key={text as string} className="flex items-start gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-100 text-cinnamon-800">
                   <Icon className="h-4 w-4" />
                 </span>
-                {text as string}
+                <span className="leading-6">{text as string}</span>
               </div>
             ))}
           </div>
+
+          <div className="mt-7 overflow-hidden rounded-md border bg-cinnamon-50">
+            <iframe
+              title="Ceynnamon location on Google Maps"
+              src={googleMapsEmbedUrl}
+              className="h-72 w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <Button asChild variant="secondary" className="mt-4 w-full">
+            <a href={googleMapsLink} target="_blank" rel="noreferrer">
+              Open in Google Maps
+              <MapPin className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
         </div>
 
         <form className="rounded-md border bg-white p-7 shadow-sm">
