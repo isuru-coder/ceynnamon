@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { CartDrawer } from "@/components/commerce/cart-drawer";
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
       "Premium Sri Lankan Ceylon cinnamon for considered kitchens and wellness rituals.",
     url: "/",
     siteName: "Ceynnamon",
-    images: ["/images/ceynnamon-hero.png"],
+    images: ["/images/ceylon-cinnamon-spices.jpg"],
     locale: "en_US",
     type: "website"
   }
@@ -51,3 +51,4 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
+

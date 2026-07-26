@@ -1,22 +1,40 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { AddToCartButton } from "@/components/commerce/add-to-cart-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
+import { revealItem } from "@/lib/animation";
 import type { StorefrontProduct } from "@/lib/commerce/types";
 
 export function ProductCard({ product }: { product: StorefrontProduct }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <Card className="group flex h-full flex-col overflow-hidden border-cinnamon-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-premium">
+    <motion.article
+      variants={revealItem}
+      whileHover={
+        prefersReducedMotion
+          ? undefined
+          : {
+              y: -7,
+              boxShadow: "0 24px 60px rgba(66, 35, 26, 0.12)"
+            }
+      }
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex h-full flex-col overflow-hidden rounded-md border border-cinnamon-100 bg-white shadow-sm transition-colors duration-300 hover:border-gold-300"
+    >
       <Link href={`/shop/${product.slug}`} className="block">
         <div className="relative aspect-[4/3] overflow-hidden bg-cinnamon-50">
           <Image
             src={product.image}
             alt={product.name}
             fill
-            className="object-cover transition duration-700 group-hover:scale-[1.04]"
+            className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
             style={{ objectPosition: product.imagePosition }}
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
           />
@@ -54,6 +72,6 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
           </Button>
         </div>
       </CardContent>
-    </Card>
+    </motion.article>
   );
 }

@@ -1,4 +1,4 @@
-import { products } from "@/lib/catalog";
+﻿import { products } from "@/lib/catalog";
 
 export type BulkSupplyProduct = {
   name: string;
@@ -7,6 +7,9 @@ export type BulkSupplyProduct = {
   description: string;
   moq: string;
   packaging: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
 };
 
 export const bulkSupplyProducts: BulkSupplyProduct[] = [
@@ -17,7 +20,10 @@ export const bulkSupplyProducts: BulkSupplyProduct[] = [
     description:
       "Hand-rolled Sri Lankan quills for premium retail packs, gifting ranges, specialty food-service, and spice importers.",
     moq: "From 25 kg by grade",
-    packaging: "Inner poly, carton packs, pouch-ready options"
+    packaging: "Inner poly, carton packs, pouch-ready options",
+    image: "/images/ceylon-cinnamon-peels.jpg",
+    imageAlt: "Sri Lankan Ceylon cinnamon peels for quill supply",
+    imagePosition: "center"
   },
   {
     name: "Ceylon Cinnamon Powder",
@@ -26,7 +32,10 @@ export const bulkSupplyProducts: BulkSupplyProduct[] = [
     description:
       "Freshly milled powder for tea blends, bakery programs, wellness brands, beverage makers, and private label packing.",
     moq: "From 50 kg",
-    packaging: "Food-service pouches, bulk bags, private label by request"
+    packaging: "Food-service pouches, bulk bags, private label by request",
+    image: "/images/ceylon-cinnamon-powder.jpg",
+    imageAlt: "Fine Ceylon cinnamon powder for bulk supply",
+    imagePosition: "center"
   },
   {
     name: "Cinnamon Leaf Oil",
@@ -35,7 +44,10 @@ export const bulkSupplyProducts: BulkSupplyProduct[] = [
     description:
       "Warm spice leaf oil for natural fragrance, soap, cosmetic formulation, and aromatherapy supply programs.",
     moq: "From 1 liter",
-    packaging: "Aluminium bottles, HDPE drums, sample vials"
+    packaging: "Aluminium bottles, HDPE drums, sample vials",
+    image: "/images/cinnamon-leaf-oil.jpg",
+    imageAlt: "Cinnamon leaf oil bottle for bulk sampling",
+    imagePosition: "center"
   },
   {
     name: "Cinnamon Feathering",
@@ -45,7 +57,10 @@ export const bulkSupplyProducts: BulkSupplyProduct[] = [
       products.find((product) => product.slug === "cinnamon-feathering")?.longDescription ??
       "Aromatic bark trim from Ceylon cinnamon quill preparation for tea, extracts, spice grinding, and ingredient use.",
     moq: "From 25 kg",
-    packaging: "5 kg and 25 kg cartons"
+    packaging: "5 kg and 25 kg cartons",
+    image: "/images/sri-lanka-cinnamon-peeling.jpg",
+    imageAlt: "Sri Lankan cinnamon bark feathering from quill preparation",
+    imagePosition: "52% center"
   }
 ];
 

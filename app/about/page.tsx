@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { PageHero } from "@/components/commerce/page-hero";
 import { SectionHeading } from "@/components/commerce/section-heading";
 
@@ -15,6 +15,9 @@ export default function AboutPage() {
         eyebrow="About"
         title="A Sri Lankan cinnamon brand with a quieter standard of luxury."
         copy="Ceynnamon was created to make true Ceylon cinnamon feel as considered as the best wellness, tea, and pantry brands in the world: beautiful enough for retail, disciplined enough for commercial buyers, and honest about origin."
+        imageSrc="/images/sri-lanka-cinnamomum-verum.jpg"
+        imageAlt="Cinnamomum verum plants growing in Sri Lanka"
+        imagePosition="center"
       />
 
       <section className="container grid gap-10 py-16 md:grid-cols-[0.9fr_1.1fr]">
@@ -42,3 +45,5 @@ export default function AboutPage() {
     </>
   );
 }
+
+

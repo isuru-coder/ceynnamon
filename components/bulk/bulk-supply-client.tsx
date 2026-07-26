@@ -1,5 +1,6 @@
-"use client";
+﻿"use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight, ClipboardCheck, Globe2, Package, Scale } from "lucide-react";
 import { BulkInquiryForm } from "@/components/bulk/bulk-inquiry-form";
@@ -29,25 +30,39 @@ export function BulkSupplyClient() {
             const Icon = icons[index] ?? Package;
 
             return (
-              <div key={product.slug} className="rounded-md border bg-white p-6 shadow-sm">
-                <Icon className="h-6 w-6 text-gold-500" />
-                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-                  {product.format}
-                </p>
-                <h2 className="mt-3 font-display text-2xl text-cinnamon-900">
-                  {product.name}
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  {product.description}
-                </p>
-                <div className="mt-5 space-y-2 text-sm text-cinnamon-800">
-                  <p><strong>MOQ:</strong> {product.moq}</p>
-                  <p><strong>Packing:</strong> {product.packaging}</p>
+              <div key={product.slug} className="overflow-hidden rounded-md border bg-white shadow-sm">
+                <div className="relative aspect-[4/3] bg-cinnamon-50">
+                  <Image
+                    src={product.image}
+                    alt={product.imageAlt}
+                    fill
+                    className="object-cover"
+                    style={{ objectPosition: product.imagePosition }}
+                    sizes="(min-width: 768px) 25vw, 100vw"
+                  />
+                  <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-cinnamon-800 shadow-sm ring-1 ring-gold-300/60">
+                    <Icon className="h-5 w-5" />
+                  </span>
                 </div>
-                <Button className="mt-6 w-full" variant="secondary" onClick={() => requestQuote(product.name)}>
-                  Request quote
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                <div className="p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
+                    {product.format}
+                  </p>
+                  <h2 className="mt-3 font-display text-2xl text-cinnamon-900">
+                    {product.name}
+                  </h2>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    {product.description}
+                  </p>
+                  <div className="mt-5 space-y-2 text-sm text-cinnamon-800">
+                    <p><strong>MOQ:</strong> {product.moq}</p>
+                    <p><strong>Packing:</strong> {product.packaging}</p>
+                  </div>
+                  <Button className="mt-6 w-full" variant="secondary" onClick={() => requestQuote(product.name)}>
+                    Request quote
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
               </div>
             );
           })}

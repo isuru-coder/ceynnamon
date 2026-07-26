@@ -1,4 +1,4 @@
-export type Product = {
+﻿export type Product = {
   name: string;
   slug: string;
   category: string;
@@ -29,8 +29,8 @@ export const products: Product[] = [
     price: "$18",
     size: "75 g pouch",
     badge: "Best seller",
-    image: "/images/ceynnamon-hero.png",
-    imagePosition: "60% center",
+    image: "/images/ceylon-cinnamon-peels.jpg",
+    imagePosition: "center",
     notes: ["Citrus-sweet aroma", "Low-coumarin Ceylon variety", "Packed in resealable pouches"],
     uses: ["Tea and infusions", "Rice and curries", "Poached fruit", "Mulled drinks"],
     specs: [
@@ -50,8 +50,8 @@ export const products: Product[] = [
     price: "$14",
     size: "100 g jar",
     badge: "Fresh milled",
-    image: "/images/ceynnamon-hero.png",
-    imagePosition: "72% center",
+    image: "/images/ceylon-cinnamon-powder.jpg",
+    imagePosition: "center",
     notes: ["Fine texture", "Naturally warm sweetness", "Batch coded for freshness"],
     uses: ["Coffee and cacao", "Baking blends", "Breakfast bowls", "Wellness tonics"],
     specs: [
@@ -71,8 +71,8 @@ export const products: Product[] = [
     price: "$22",
     size: "15 ml bottle",
     badge: "Aromatic grade",
-    image: "/images/ceynnamon-hero.png",
-    imagePosition: "80% center",
+    image: "/images/cinnamon-leaf-oil.jpg",
+    imagePosition: "center",
     notes: ["Steam distilled", "Warm clove-cinnamon profile", "Documentation available for bulk lots"],
     uses: ["Aromatherapy blends", "Soap making", "Natural perfumery", "Formulation sampling"],
     specs: [
@@ -92,8 +92,8 @@ export const products: Product[] = [
     price: "Bulk quote",
     size: "5 kg and 25 kg cartons",
     badge: "Bulk ready",
-    image: "/images/ceynnamon-hero.png",
-    imagePosition: "45% center",
+    image: "/images/sri-lanka-cinnamon-peeling.jpg",
+    imagePosition: "52% center",
     notes: ["Efficient ingredient format", "Strong aromatic yield", "Export documentation available"],
     uses: ["Tea blends", "Extract production", "Spice grinding", "Food-service infusions"],
     specs: [
@@ -115,7 +115,9 @@ export const blogPosts = [
     excerpt:
       "A practical guide to aroma, texture, coumarin levels, and why true Ceylon cinnamon behaves differently in daily wellness rituals.",
     date: "March 18, 2026",
-    category: "Education"
+    category: "Education",
+    image: "/images/ceylon-cinnamon-spices.jpg",
+    imageAlt: "Ceylon cinnamon sticks and powder for true cinnamon education"
   },
   {
     slug: "how-cinnamon-quills-are-made",
@@ -123,7 +125,9 @@ export const blogPosts = [
     excerpt:
       "Inside the craft behind thin, layered Sri Lankan quills, from careful bark selection to patient drying and grading.",
     date: "April 7, 2026",
-    category: "Process"
+    category: "Process",
+    image: "/images/sri-lanka-cinnamon-peeling.jpg",
+    imageAlt: "Sri Lankan Ceylon cinnamon peeling and quill preparation"
   },
   {
     slug: "bulk-cinnamon-sourcing",
@@ -131,6 +135,8 @@ export const blogPosts = [
     excerpt:
       "Questions to ask before placing a wholesale order, including grade, moisture, packing, traceability, and documentation.",
     date: "May 22, 2026",
-    category: "Bulk supply"
+    category: "Bulk supply",
+    image: "/images/sri-lanka-cinnamon-bark.jpg",
+    imageAlt: "Sri Lankan Ceylon cinnamon bark prepared for bulk sourcing"
   }
 ];

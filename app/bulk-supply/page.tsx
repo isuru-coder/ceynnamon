@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { BulkSupplyClient } from "@/components/bulk/bulk-supply-client";
 import { PageHero } from "@/components/commerce/page-hero";
@@ -17,6 +17,9 @@ export default function BulkSupplyPage() {
         eyebrow="Bulk supply"
         title="Wholesale and export Ceylon cinnamon for serious buyers."
         copy="Ceynnamon supports tea brands, spice companies, wellness labels, food manufacturers, distributors, and private label partners with Sri Lankan Ceylon cinnamon formats prepared for commercial supply."
+        imageSrc="/images/sri-lanka-cinnamon-bark.jpg"
+        imageAlt="Sri Lankan Ceylon cinnamon bark prepared for bulk supply"
+        imagePosition="center"
       />
 
       <section className="container py-16">
@@ -65,3 +68,6 @@ export default function BulkSupplyPage() {
     </>
   );
 }
+
+
+

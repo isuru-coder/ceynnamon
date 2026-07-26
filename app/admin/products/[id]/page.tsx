@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -72,7 +72,7 @@ export default async function EditProductPage({ params }: PageProps) {
               <h2 className="font-display text-3xl text-cinnamon-900">Images</h2>
               <div className="mt-5 grid gap-4">
                 {data.images.map((image) => {
-                  const src = image.storage_path.startsWith("http")
+                  const src = image.storage_path.startsWith("/") || image.storage_path.startsWith("http")
                     ? image.storage_path
                     : `${supabaseUrl}/storage/v1/object/public/product-images/${image.storage_path}`;
                   return (
@@ -95,3 +95,4 @@ export default async function EditProductPage({ params }: PageProps) {
     </AdminShell>
   );
 }
+

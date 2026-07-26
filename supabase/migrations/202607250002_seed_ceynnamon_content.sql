@@ -116,17 +116,19 @@ on conflict (slug) do update set
 insert into public.product_images (product_id, storage_path, alt_text, sort_order, is_primary)
 select
   products.id,
-  'ceynnamon-hero.png',
-  products.name || ' premium Ceylon cinnamon product photography',
+  image_defaults.storage_path,
+  image_defaults.alt_text,
   10,
   true
 from public.products
-where products.slug in (
-  'ceylon-cinnamon-sticks',
-  'ceylon-cinnamon-powder',
-  'cinnamon-leaf-oil',
-  'cinnamon-feathering'
-)
+join (
+  values
+    ('ceylon-cinnamon-sticks', '/images/ceylon-cinnamon-peels.jpg', 'Sri Lankan Ceylon cinnamon peels with a cinnamon cutting knife'),
+    ('ceylon-cinnamon-powder', '/images/ceylon-cinnamon-powder.jpg', 'Ceylon cinnamon powder in a bowl'),
+    ('cinnamon-leaf-oil', '/images/cinnamon-leaf-oil.jpg', 'Cinnamon leaf oil bottle'),
+    ('cinnamon-feathering', '/images/sri-lanka-cinnamon-peeling.jpg', 'Sri Lankan cinnamon bark being peeled for Ceylon cinnamon production')
+) as image_defaults(product_slug, storage_path, alt_text)
+  on image_defaults.product_slug = products.slug
 on conflict do nothing;
 
 insert into public.blog_posts (
@@ -233,3 +235,4 @@ on conflict (key) do update set
   description = excluded.description,
   is_public = excluded.is_public,
   updated_at = now();
+

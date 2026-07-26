@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { PageHero } from "@/components/commerce/page-hero";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,9 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Tell us what kind of cinnamon supply you need."
         copy="Whether you are buying for your kitchen, a specialty store, a tea blend, or a food manufacturing program, share the details and we will guide you toward the right Ceylon cinnamon format."
+        imageSrc="/images/cinnamon-leaf-oil.jpg"
+        imageAlt="Cinnamon leaf oil bottle for Ceynnamon inquiries"
+        imagePosition="center"
       />
 
       <section className="container grid gap-8 pb-20 md:grid-cols-[0.9fr_1.1fr]">
@@ -57,3 +60,5 @@ export default function ContactPage() {
     </>
   );
 }
+
+

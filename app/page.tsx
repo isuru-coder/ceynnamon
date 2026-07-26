@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Building2, Check, Leaf, PackageCheck, ShieldCheck, ShoppingBag, Sparkles, Star, Truck } from "lucide-react";
+import { ArrowRight, Check, Leaf, PackageCheck, ShieldCheck, Sparkles, Star, Truck } from "lucide-react";
 import { EntryCard } from "@/components/commerce/entry-card";
 import { PageHero } from "@/components/commerce/page-hero";
 import { ProductCard } from "@/components/commerce/product-card";
 import { SectionHeading } from "@/components/commerce/section-heading";
+import { Reveal, RevealItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { getFeaturedStorefrontProducts } from "@/lib/commerce/products";
@@ -47,6 +48,9 @@ export default async function Home() {
         eyebrow="Pure Ceylon cinnamon from Sri Lanka"
         title="Ceynnamon"
         copy="A premium Sri Lankan Ceylon cinnamon supplier for clean, fragrant, low-coumarin cinnamon. We serve wellness customers, specialty retailers, tea brands, food makers, and bulk buyers with carefully prepared Sri Lankan cinnamon."
+        imageSrc="/images/ceylon-cinnamon-spices.jpg"
+        imageAlt="Ceylon cinnamon sticks, powder, and cinnamon flowers from Sri Lanka"
+        imagePosition="center"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" className="group">
@@ -76,9 +80,9 @@ export default async function Home() {
       </PageHero>
 
       <section className="border-y bg-white/80">
-        <div className="container grid gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal stagger className="container grid gap-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
           {trustItems.map((item) => (
-            <div key={item.label} className="flex gap-3 rounded-md bg-white/70 p-4">
+            <RevealItem key={item.label} className="flex gap-3 rounded-md bg-white/70 p-4">
               <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-100 text-cinnamon-700 ring-1 ring-gold-300/40">
                 <item.icon className="h-4 w-4" />
               </span>
@@ -86,57 +90,61 @@ export default async function Home() {
                 <h2 className="text-sm font-semibold text-cinnamon-900">{item.label}</h2>
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.copy}</p>
               </div>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <section className="container py-16 sm:py-20 lg:py-24">
-        <SectionHeading
-          eyebrow="Choose your path"
-          title="Retail rituals and commercial supply, handled with the same care."
-          copy="Ceynnamon is designed for daily pantry rituals and serious ingredient sourcing. Start with polished retail packs or speak with us about documented bulk lots for your brand."
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Choose your path"
+            title="Retail rituals and commercial supply, handled with the same care."
+            copy="Ceynnamon is designed for daily pantry rituals and serious ingredient sourcing. Start with polished retail packs or speak with us about documented bulk lots for your brand."
+          />
+        </Reveal>
+        <Reveal stagger className="mt-10 grid gap-5 md:grid-cols-2">
           <EntryCard
             href="/shop"
-            icon={ShoppingBag}
+            icon="shoppingBag"
             label="Retail"
             title="Shop Retail Products"
             copy="Explore Ceylon cinnamon sticks, fresh powder, leaf oil, and feathering in elegant packs for tea, coffee, cooking, baking, and gifting."
           />
           <EntryCard
             href="/bulk-supply"
-            icon={Building2}
+            icon="building"
             label="Wholesale and export"
             title="Request Bulk Supply Quote"
             copy="Request cinnamon feathering, quills, powder, or leaf oil for tea, spice, wellness, food-service, private-label, and export programs."
           />
-        </div>
+        </Reveal>
       </section>
 
       <section className="container py-16 sm:py-20 lg:py-24">
-        <SectionHeading
-          eyebrow="Signature products"
-          title="Four core Ceylon cinnamon formats for premium buyers."
-          action={
-            <Button asChild variant="outline">
-              <Link href="/shop">
-                View all
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          }
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Signature products"
+            title="Four core Ceylon cinnamon formats for premium buyers."
+            action={
+              <Button asChild variant="outline">
+                <Link href="/shop">
+                  View all
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            }
+          />
+        </Reveal>
+        <Reveal stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <section className="bg-cinnamon-900 text-cinnamon-50">
-        <div className="container grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:py-24">
+        <Reveal className="container grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:py-24">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold-300">
               Quality promise
@@ -168,25 +176,25 @@ export default async function Home() {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="container grid gap-10 py-16 sm:py-20 md:grid-cols-[1fr_0.86fr] md:items-center lg:py-24">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <Reveal stagger className="grid gap-4 sm:grid-cols-2">
           {[
             ["Low coumarin", "Naturally gentler than cassia cinnamon for daily pantry use."],
             ["Fragrant lots", "Selected for sweet aroma, thin bark, and clean finish."],
             ["Retail polish", "Premium packaging and clear product storytelling."],
             ["Bulk clarity", "Sampling, grade guidance, and export documentation support."]
           ].map(([title, copy]) => (
-            <div key={title} className="rounded-md border bg-white p-6 shadow-sm">
+            <RevealItem key={title} className="rounded-md border bg-white p-6 shadow-sm">
               <Sparkles className="mb-5 h-5 w-5 text-gold-500" />
               <h3 className="font-display text-2xl text-cinnamon-900">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p>
-            </div>
+            </RevealItem>
           ))}
-        </div>
-        <div>
+        </Reveal>
+        <Reveal preset="slide-left">
           <div className="flex gap-1 text-gold-500">
             {Array.from({ length: 5 }).map((_, index) => (
               <Star key={index} className="h-5 w-5 fill-current" />
@@ -199,8 +207,10 @@ export default async function Home() {
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             Buyer note
           </p>
-        </div>
+        </Reveal>
       </section>
     </>
   );
 }
+
+

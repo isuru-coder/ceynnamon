@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/commerce/page-hero";
 import { SectionHeading } from "@/components/commerce/section-heading";
@@ -16,6 +16,9 @@ export default function QualityProcessPage() {
         eyebrow="Quality and process"
         title="From bark selection to final pack, every step protects aroma."
         copy="True Ceylon cinnamon is thin, layered, and subtle. Our quality process is designed to preserve that delicate sweetness while giving retail and bulk buyers the clarity they need."
+        imageSrc="/images/sri-lanka-cinnamon-peeling.jpg"
+        imageAlt="Traditional Sri Lankan Ceylon cinnamon peeling and preparation"
+        imagePosition="52% center"
       />
 
       <section className="container py-16">
@@ -57,3 +60,5 @@ export default function QualityProcessPage() {
     </>
   );
 }
+
+

@@ -1,7 +1,8 @@
-"use server";
+﻿"use server";
 
 import { hasSupabaseEnv } from "@/lib/env";
 import type { CartItem, CartProduct } from "@/lib/commerce/types";
+import { resolveProductImageUrl } from "@/lib/commerce/images";
 import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/database.types";
 
@@ -43,21 +44,7 @@ function productImageUrl(product: ProductWithImages) {
   const primaryImage =
     product.images?.find((image) => image.is_primary) ?? product.images?.[0];
 
-  if (!primaryImage) {
-    return "/images/ceynnamon-hero.png";
-  }
-
-  if (primaryImage.storage_path.startsWith("http")) {
-    return primaryImage.storage_path;
-  }
-
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-
-  if (!supabaseUrl) {
-    return "/images/ceynnamon-hero.png";
-  }
-
-  return `${supabaseUrl}/storage/v1/object/public/product-images/${primaryImage.storage_path}`;
+  return resolveProductImageUrl(primaryImage?.storage_path, product.slug);
 }
 
 function toCartProduct(product: ProductWithImages): CartProduct {
@@ -305,3 +292,4 @@ export async function replaceAuthenticatedCartAction(items: CartItem[]): Promise
 
   return getAuthenticatedCartAction();
 }
+

@@ -1,5 +1,6 @@
-import Image from "next/image";
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
+import { ParallaxImage } from "@/components/motion/parallax-image";
+import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,10 @@ type PageHeroProps = {
   title: string;
   copy: string;
   image?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
+  imagePosition?: string;
+  media?: ReactNode;
   children?: ReactNode;
   className?: string;
 };
@@ -17,6 +22,10 @@ export function PageHero({
   title,
   copy,
   image = true,
+  imageSrc = "/images/ceylon-cinnamon-spices.jpg",
+  imageAlt = "Premium Sri Lankan Ceylon cinnamon",
+  imagePosition = "center",
+  media,
   children,
   className
 }: PageHeroProps) {
@@ -28,7 +37,7 @@ export function PageHero({
         className
       )}
     >
-      <div className="max-w-2xl self-center">
+      <Reveal className="max-w-2xl self-center" preset="slide-up">
         <Badge className="mb-5 border-gold-300/70 bg-white/90 px-3 py-1 text-[0.7rem] uppercase tracking-[0.2em] text-cinnamon-700 shadow-sm">
           {eyebrow}
         </Badge>
@@ -39,29 +48,32 @@ export function PageHero({
           {copy}
         </p>
         {children ? <div className="mt-8">{children}</div> : null}
-      </div>
-      {image ? (
-        <div className="relative min-h-[340px] overflow-hidden rounded-md border border-cinnamon-100 bg-white shadow-premium sm:min-h-[440px] md:min-h-[590px]">
-          <Image
-            src="/images/ceynnamon-hero.png"
-            alt="Premium Ceynnamon Ceylon cinnamon products"
-            fill
-            priority
-            className="object-cover"
-            sizes="(min-width: 768px) 54vw, 100vw"
-          />
+      </Reveal>
+      {media ? (
+        media
+      ) : image ? (
+        <ParallaxImage
+          src={imageSrc}
+          alt={imageAlt}
+          imagePosition={imagePosition}
+          priority
+          sizes="(min-width: 768px) 54vw, 100vw"
+          className="min-h-[340px] rounded-md border border-cinnamon-100 bg-white shadow-premium sm:min-h-[440px] md:min-h-[590px]"
+        >
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cinnamon-900/72 via-cinnamon-900/14 to-transparent p-5 sm:p-7">
-            <div className="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+            <Reveal className="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white" preset="fade">
               <span className="rounded-full border border-white/35 bg-white/12 px-3 py-2 backdrop-blur">
                 Sri Lankan origin
               </span>
               <span className="rounded-full border border-white/35 bg-white/12 px-3 py-2 backdrop-blur">
                 Retail and export supply
               </span>
-            </div>
+            </Reveal>
           </div>
-        </div>
+        </ParallaxImage>
       ) : null}
     </section>
   );
 }
+
+

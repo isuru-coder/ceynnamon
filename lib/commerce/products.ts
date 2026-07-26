@@ -1,4 +1,4 @@
-import { hasSupabaseEnv } from "@/lib/env";
+﻿import { hasSupabaseEnv } from "@/lib/env";
 import { products as fallbackProducts, type Product as FallbackProduct } from "@/lib/catalog";
 import {
   getFeaturedProducts,
@@ -7,6 +7,7 @@ import {
   type ProductWithRelations
 } from "@/lib/supabase/queries";
 import type { StorefrontProduct } from "@/lib/commerce/types";
+import { getProductImageDefaults, resolveProductImageUrl } from "@/lib/commerce/images";
 
 const fallbackPrices: Record<string, number | null> = {
   "ceylon-cinnamon-sticks": 18,
@@ -31,25 +32,12 @@ function productImageUrl(product: ProductWithRelations) {
   const primaryImage =
     product.images.find((image) => image.is_primary) ?? product.images[0];
 
-  if (!primaryImage) {
-    return "/images/ceynnamon-hero.png";
-  }
-
-  if (primaryImage.storage_path.startsWith("http")) {
-    return primaryImage.storage_path;
-  }
-
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-
-  if (!supabaseUrl) {
-    return "/images/ceynnamon-hero.png";
-  }
-
-  return `${supabaseUrl}/storage/v1/object/public/product-images/${primaryImage.storage_path}`;
+  return resolveProductImageUrl(primaryImage?.storage_path, product.slug);
 }
 
 function mapSupabaseProduct(product: ProductWithRelations): StorefrontProduct {
   const primaryImage = product.images.find((image) => image.is_primary) ?? product.images[0];
+  const imageDefaults = getProductImageDefaults(product.slug);
 
   return {
     id: product.id,
@@ -70,8 +58,8 @@ function mapSupabaseProduct(product: ProductWithRelations): StorefrontProduct {
     grade: product.grade,
     isFeatured: product.is_featured,
     image: productImageUrl(product),
-    imageAlt: primaryImage?.alt_text ?? product.name,
-    imagePosition: "62% center",
+    imageAlt: primaryImage?.alt_text ?? imageDefaults?.alt ?? product.name,
+    imagePosition: imageDefaults?.position ?? "center",
     notes: [
       product.origin,
       product.grade ?? "Premium Ceylon lot",
@@ -165,3 +153,6 @@ export async function getStorefrontProductSlugs() {
   const products = await getStorefrontProducts();
   return products.map((product) => product.slug);
 }
+
+
+
