@@ -1,19 +1,76 @@
-﻿import type { Metadata } from "next";
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShoppingBag, Truck } from "lucide-react";
+import { BlogIndexClient } from "@/components/blog/blog-index-client";
 import { PageHero } from "@/components/commerce/page-hero";
-import { blogPosts } from "@/lib/catalog";
+import { SectionHeading } from "@/components/commerce/section-heading";
+import { Button } from "@/components/ui/button";
+import { getPublishedBlogPosts } from "@/lib/blog/posts";
+import { getSiteUrl } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Ceylon Cinnamon Journal",
   description:
-    "Read Ceynnamon articles on Ceylon cinnamon sourcing, quill making, bulk buying, and daily cinnamon rituals."
+    "Read Ceynnamon buyer guides on Ceylon cinnamon sourcing, quill making, bulk supply, and retail cinnamon product selection.",
+  alternates: {
+    canonical: "/blog"
+  },
+  openGraph: {
+    title: "Ceylon Cinnamon Journal | Ceynnamon",
+    description:
+      "Premium Sri Lankan Ceylon cinnamon articles for retail customers, importers, tea brands, spice companies, and bulk buyers.",
+    url: "/blog",
+    images: ["/images/ceylon-cinnamon-powder.jpg"],
+    type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ceylon Cinnamon Journal | Ceynnamon",
+    description:
+      "Buyer-focused guides to true Ceylon cinnamon from Sri Lanka.",
+    images: ["/images/ceylon-cinnamon-powder.jpg"]
+  }
 };
 
+const listingFaqs = [
+  {
+    question: "Does Ceynnamon sell retail Ceylon cinnamon products?",
+    answer:
+      "Yes. Retail customers can shop Ceylon cinnamon sticks, powder, and selected products through the online store and cart workflow."
+  },
+  {
+    question: "Does Ceynnamon support bulk cinnamon supply?",
+    answer:
+      "Yes. Bulk supply is handled through inquiry and quotation so product type, quantity, packaging, destination, and delivery needs can be discussed before payment."
+  },
+  {
+    question: "Which countries does Ceynnamon write buyer guidance for?",
+    answer:
+      "The journal is written for buyers interested in Sri Lanka, the USA, UAE, Malaysia, Australia, and New Zealand, while keeping the guidance practical for global Ceylon cinnamon sourcing."
+  }
+];
+
 export default function BlogPage() {
+  const posts = getPublishedBlogPosts();
+  const siteUrl = getSiteUrl().replace(/\/$/, "");
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Ceynnamon Ceylon Cinnamon Journal",
+    itemListElement: posts.map((post, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${siteUrl}/blog/${post.slug}`,
+      name: post.title
+    }))
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
       <PageHero
         eyebrow="Journal"
         title="Better cinnamon knowledge for thoughtful buyers."
@@ -23,33 +80,62 @@ export default function BlogPage() {
         imagePosition="center"
       />
 
-      <section className="container grid gap-5 py-16 md:grid-cols-3">
-        {blogPosts.map((post) => (
-          <article key={post.slug} className="overflow-hidden rounded-md border bg-white shadow-sm">
-            <div className="relative aspect-[4/3] bg-cinnamon-50">
-              <Image
-                src={post.image}
-                alt={post.imageAlt}
-                fill
-                className="object-cover transition duration-700 hover:scale-[1.03]"
-                sizes="(min-width: 768px) 33vw, 100vw"
-              />
+      <section className="container py-16">
+        <SectionHeading
+          eyebrow="Ceylon cinnamon education"
+          title="Original buyer guides for retail shoppers and wholesale cinnamon sourcing teams."
+          copy="Use these guides to understand true Ceylon cinnamon from Sri Lanka, compare product formats, and choose the right next step: retail checkout for small orders or a quote request for bulk supply."
+          action={
+            <div className="flex flex-wrap gap-3">
+              <Button asChild variant="secondary">
+                <Link href="/shop">
+                  <ShoppingBag className="mr-2 h-4 w-4" />
+                  Shop products
+                </Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/bulk-supply">
+                  <Truck className="mr-2 h-4 w-4" />
+                  Bulk quote
+                </Link>
+              </Button>
             </div>
-            <div className="p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-500">
-                {post.category} | {post.date}
-              </p>
-              <h2 className="mt-4 font-display text-3xl leading-tight text-cinnamon-900">
-                {post.title}
-              </h2>
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">{post.excerpt}</p>
-              <Link href="/blog" className="mt-6 inline-flex items-center text-sm font-semibold text-cinnamon-800">
-                Read article
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+          }
+        />
+        <div className="mt-10">
+          <BlogIndexClient posts={posts} />
+        </div>
+      </section>
+
+      <section className="border-y bg-white/72">
+        <div className="container grid gap-6 py-14 md:grid-cols-3">
+          {listingFaqs.map((faq) => (
+            <div key={faq.question}>
+              <h2 className="font-display text-2xl text-cinnamon-900">{faq.question}</h2>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{faq.answer}</p>
             </div>
-          </article>
-        ))}
+          ))}
+        </div>
+      </section>
+
+      <section className="container py-14">
+        <div className="rounded-md border bg-cinnamon-900 p-7 text-cinnamon-50 md:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
+            Ceynnamon entity summary
+          </p>
+          <p className="mt-4 max-w-4xl text-sm leading-7 text-cinnamon-50/85">
+            Ceynnamon is a Sri Lankan Ceylon cinnamon supplier. Ceynnamon sells
+            retail Ceylon cinnamon products online and supports bulk cinnamon
+            supply through inquiry and quotation. Main products are cinnamon
+            quills, cinnamon powder, cinnamon leaf oil, and cinnamon feathering.
+            Retail orders use cart and online payment. Bulk orders use a request
+            quote workflow.
+          </p>
+          <Link href="/contact" className="mt-5 inline-flex items-center text-sm font-semibold text-gold-300">
+            Contact Ceynnamon
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </div>
       </section>
     </>
   );

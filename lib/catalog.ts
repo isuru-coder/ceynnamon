@@ -107,36 +107,3 @@ export const products: Product[] = [
 export function getProduct(slug: string) {
   return products.find((product) => product.slug === slug);
 }
-
-export const blogPosts = [
-  {
-    slug: "ceylon-vs-cassia",
-    title: "Ceylon Cinnamon vs Cassia: What Premium Buyers Should Know",
-    excerpt:
-      "A practical guide to aroma, texture, coumarin levels, and why true Ceylon cinnamon behaves differently in daily wellness rituals.",
-    date: "March 18, 2026",
-    category: "Education",
-    image: "/images/ceylon-cinnamon-spices.jpg",
-    imageAlt: "Ceylon cinnamon sticks and powder for true cinnamon education"
-  },
-  {
-    slug: "how-cinnamon-quills-are-made",
-    title: "How Ceylon Cinnamon Quills Are Peeled, Rolled, and Cured",
-    excerpt:
-      "Inside the craft behind thin, layered Sri Lankan quills, from careful bark selection to patient drying and grading.",
-    date: "April 7, 2026",
-    category: "Process",
-    image: "/images/sri-lanka-cinnamon-peeling.jpg",
-    imageAlt: "Sri Lankan Ceylon cinnamon peeling and quill preparation"
-  },
-  {
-    slug: "bulk-cinnamon-sourcing",
-    title: "A Bulk Buyer Checklist for Sri Lankan Cinnamon",
-    excerpt:
-      "Questions to ask before placing a wholesale order, including grade, moisture, packing, traceability, and documentation.",
-    date: "May 22, 2026",
-    category: "Bulk supply",
-    image: "/images/sri-lanka-cinnamon-bark.jpg",
-    imageAlt: "Sri Lankan Ceylon cinnamon bark prepared for bulk sourcing"
-  }
-];
