@@ -53,9 +53,11 @@ const listingFaqs = [
 export default function BlogPage() {
   const posts = getPublishedBlogPosts();
   const siteUrl = getSiteUrl().replace(/\/$/, "");
+  const blogUrl = `${siteUrl}/blog`;
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${blogUrl}#item-list`,
     name: "Ceynnamon Ceylon Cinnamon Journal",
     itemListElement: posts.map((post, index) => ({
       "@type": "ListItem",
@@ -64,12 +66,77 @@ export default function BlogPage() {
       name: post.title
     }))
   };
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${blogUrl}#blog`,
+    name: "Ceynnamon Ceylon Cinnamon Journal",
+    url: blogUrl,
+    inLanguage: "en",
+    description:
+      "Buyer-focused Ceylon cinnamon guides for retail shoppers, wholesale importers, tea brands, spice companies, and private-label sourcing teams.",
+    publisher: {
+      "@type": "Organization",
+      name: "Ceynnamon",
+      url: siteUrl,
+      logo: `${siteUrl}/images/ceynnamon-logo.png`
+    },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: `${siteUrl}/blog/${post.slug}`,
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt,
+      image: `${siteUrl}${post.coverImage}`,
+      author: {
+        "@type": "Organization",
+        name: post.authorName
+      }
+    }))
+  };
+  const collectionPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${blogUrl}#webpage`,
+    name: "Ceylon Cinnamon Journal",
+    url: blogUrl,
+    inLanguage: "en",
+    description: metadata.description,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Ceynnamon",
+      url: siteUrl
+    },
+    mainEntity: {
+      "@id": `${blogUrl}#blog`
+    }
+  };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${blogUrl}#faq`,
+    mainEntity: listingFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer
+      }
+    }))
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            collectionPageSchema,
+            blogSchema,
+            itemListSchema,
+            faqSchema
+          ])
+        }}
       />
       <PageHero
         eyebrow="Journal"

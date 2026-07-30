@@ -7,7 +7,7 @@ import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ceynnamon.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ceynnamonglobal.com"),
   title: {
     default: "Ceynnamon | Pure Ceylon Cinnamon",
     template: "%s | Ceynnamon"

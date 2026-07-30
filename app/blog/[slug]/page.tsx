@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
+  type BlogPost,
   getBlogPostBySlug,
   getPublishedBlogPosts,
   getRelatedBlogPosts
@@ -36,6 +37,24 @@ function formatDate(date: string) {
   }).format(new Date(date));
 }
 
+function getWordCount(post: BlogPost) {
+  const text = [
+    post.title,
+    post.excerpt,
+    post.quickAnswer,
+    ...post.sections.flatMap((section) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.bullets ?? []),
+      ...(section.table?.headers ?? []),
+      ...(section.table?.rows.flat() ?? [])
+    ]),
+    ...post.faqs.flatMap((faq) => [faq.question, faq.answer])
+  ].join(" ");
+
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
 export function generateStaticParams() {
   return getPublishedBlogPosts().map((post) => ({ slug: post.slug }));
 }
@@ -57,6 +76,13 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   return {
     title: post.seoTitle,
     description: post.seoDescription,
+    keywords: [
+      post.focusKeyword,
+      "Ceylon cinnamon",
+      "Sri Lankan cinnamon",
+      "true Ceylon cinnamon",
+      "Ceynnamon"
+    ],
     alternates: {
       canonical
     },
@@ -100,27 +126,78 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const canonical = post.canonicalUrl.startsWith("http")
     ? post.canonicalUrl
     : absoluteUrl(post.canonicalUrl);
+  const wordCount = getWordCount(post);
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${canonical}#article`,
     headline: post.title,
     description: post.seoDescription,
-    image: absoluteUrl(post.coverImage),
+    image: [absoluteUrl(post.coverImage)],
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
+    inLanguage: "en",
+    articleSection: post.category,
+    keywords: [
+      post.focusKeyword,
+      "Ceylon cinnamon",
+      "Sri Lankan cinnamon",
+      "true Ceylon cinnamon",
+      "bulk cinnamon supply"
+    ],
+    wordCount,
     author: {
       "@type": "Organization",
-      name: post.authorName
+      name: post.authorName,
+      url: siteUrl()
     },
     publisher: {
       "@type": "Organization",
       name: "Ceynnamon",
+      url: siteUrl(),
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/images/ceynnamon-logo.png")
+        url: absoluteUrl("/images/ceynnamon-logo.png"),
+        width: 863,
+        height: 304
       }
     },
-    mainEntityOfPage: canonical
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonical
+    },
+    about: [
+      { "@type": "Thing", name: "Ceylon cinnamon" },
+      { "@type": "Place", name: "Sri Lanka" },
+      { "@type": "Thing", name: post.focusKeyword }
+    ],
+    isPartOf: {
+      "@type": "Blog",
+      name: "Ceynnamon Ceylon Cinnamon Journal",
+      url: absoluteUrl("/blog")
+    }
+  };
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": canonical,
+    name: post.seoTitle,
+    url: canonical,
+    inLanguage: "en",
+    description: post.seoDescription,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Ceynnamon",
+      url: siteUrl()
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl(post.coverImage),
+      caption: post.coverImageAlt
+    },
+    mainEntity: {
+      "@id": `${canonical}#article`
+    }
   };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -181,6 +258,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify([
             articleSchema,
+            webPageSchema,
             breadcrumbSchema,
             faqSchema,
             organizationSchema,
@@ -217,7 +295,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   {formatDate(post.publishedAt)} | {post.readingTime}
                 </span>
               </div>
-              <h1 className="mt-6 font-display text-5xl leading-[0.92] text-cinnamon-900 sm:text-6xl md:text-7xl">
+              <h1 className="mt-6 font-display text-4xl leading-tight text-cinnamon-900 sm:text-5xl md:text-6xl lg:text-7xl">
                 {post.title}
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">
@@ -285,8 +363,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     </ul>
                   ) : null}
                   {section.table ? (
-                    <div className="mt-6 overflow-hidden rounded-md border bg-white">
-                      <table className="w-full border-collapse text-left text-sm">
+                    <div className="mt-6 overflow-x-auto rounded-md border bg-white">
+                      <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                         <thead className="bg-cinnamon-900 text-cinnamon-50">
                           <tr>
                             {section.table.headers.map((header) => (
