@@ -164,7 +164,7 @@ create table public.blog_posts (
   slug text not null unique,
   excerpt text not null,
   content text not null,
-  author_name text not null default 'Ceynnamon Team',
+  author_name text not null default 'Ceynavera Team',
   cover_image_path text,
   category text,
   is_published boolean not null default false,

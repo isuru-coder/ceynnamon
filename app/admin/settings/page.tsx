@@ -11,7 +11,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 
 export const metadata: Metadata = {
   title: "Website Settings",
-  description: "Manage Ceynnamon website settings."
+  description: "Manage Ceynavera website settings."
 };
 
 async function getSettings() {

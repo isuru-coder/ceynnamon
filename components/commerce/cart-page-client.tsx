@@ -21,7 +21,7 @@ export function CartPageClient() {
         </h1>
         <p className="mt-5 text-lg leading-8 text-muted-foreground">
           {isAuthenticated
-            ? "Your cart is saved to your Ceynnamon account. Adjust quantities before checkout."
+            ? "Your cart is saved to your Ceynavera account. Adjust quantities before checkout."
             : "Your cart is saved in this browser while you shop. You will sign in or create an account before checkout."}
         </p>
       </div>

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = {
   title: "Customer Login",
   description:
-    "Sign in to Ceynnamon with Supabase Auth to save your cart and complete retail checkout."
+    "Sign in to Ceynavera with Supabase Auth to save your cart and complete retail checkout."
 };
 
 type LoginPageProps = {

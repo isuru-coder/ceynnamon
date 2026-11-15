@@ -42,7 +42,7 @@ export function SignInForm({
             Sign in to checkout.
           </h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Sign in so Ceynnamon can save your cart, prepare your retail order,
+            Sign in so Ceynavera can save your cart, prepare your retail order,
             and keep your checkout details secure.
           </p>
 
@@ -80,7 +80,7 @@ export function SignInForm({
           </form>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            New to Ceynnamon?{" "}
+            New to Ceynavera?{" "}
             <Link
               href={authLink("/signup", redirectTo)}
               className="font-semibold text-cinnamon-800 hover:text-cinnamon-600"
@@ -105,7 +105,7 @@ export function SignUpForm({ redirectTo = "/checkout" }: AuthFormProps) {
             Create account
           </p>
           <h1 className="mt-3 font-display text-4xl text-cinnamon-900">
-            Join Ceynnamon.
+            Join Ceynavera.
           </h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Create a customer account to save your cart to Supabase and complete
@@ -220,7 +220,7 @@ export function ResetPasswordForm() {
             Create a new password.
           </h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Use a secure password for your Ceynnamon customer account.
+            Use a secure password for your Ceynavera customer account.
           </p>
 
           <form action={formAction} className="mt-6 space-y-4">

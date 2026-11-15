@@ -9,7 +9,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 export const metadata: Metadata = {
   title: "Admin Dashboard",
   description:
-    "Ceynnamon admin dashboard for products, orders, bulk inquiries, content, testimonials, and website settings."
+    "Ceynavera admin dashboard for products, orders, bulk inquiries, content, testimonials, and website settings."
 };
 
 const modules = [

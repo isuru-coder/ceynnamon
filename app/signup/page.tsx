@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = {
   title: "Create Customer Account",
   description:
-    "Create a Ceynnamon customer account with Supabase Auth to save your cart and complete retail checkout."
+    "Create a Ceynavera customer account with Supabase Auth to save your cart and complete retail checkout."
 };
 
 type SignupPageProps = {

@@ -1,13 +1,13 @@
-﻿export const DEFAULT_PRODUCT_IMAGE = "/images/ceylon-cinnamon-spices.jpg";
+export const DEFAULT_PRODUCT_IMAGE = "/images/ceylon-cinnamon-spices.jpg";
 
 export const productImageDefaults: Record<
   string,
   { src: string; position: string; alt: string }
 > = {
   "ceylon-cinnamon-sticks": {
-    src: "/images/ceylon-cinnamon-peels.jpg",
+    src: "/images/ceynnamon-cinnamon-sticks-pack.png",
     position: "center",
-    alt: "Sri Lankan Ceylon cinnamon peels with a cinnamon cutting knife"
+    alt: "Ceynavera premium Ceylon cinnamon sticks pack with Sri Lankan cinnamon quills"
   },
   "ceylon-cinnamon-powder": {
     src: "/images/ceylon-cinnamon-powder.jpg",

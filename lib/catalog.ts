@@ -1,4 +1,4 @@
-﻿export type Product = {
+export type Product = {
   name: string;
   slug: string;
   category: string;
@@ -11,95 +11,88 @@
   imagePosition?: string;
   notes: string[];
   uses: string[];
-  specs: {
-    label: string;
-    value: string;
-  }[];
+  specs: { label: string; value: string }[];
 };
 
 export const products: Product[] = [
   {
-    name: "Ceylon Cinnamon Sticks",
-    slug: "ceylon-cinnamon-sticks",
-    category: "Quills",
-    description:
-      "Hand-rolled Alba and C5 grade quills with a naturally sweet, delicate aroma.",
+    name: "Heritage Ceylon Cinnamon Sticks",
+    slug: "heritage-ceylon-cinnamon-sticks",
+    category: "Cinnamon sticks",
+    description: "True Ceylon cinnamon quills in refined, resealable heritage pouches.",
     longDescription:
-      "Ceynnamon cinnamon sticks are sourced from small Sri Lankan growers and cured for a clean, fragrant cup or simmer. The quills are thin, layered, and easy to break by hand, which is one of the hallmarks of true Ceylon cinnamon.",
-    price: "$18",
-    size: "75 g pouch",
-    badge: "Best seller",
-    image: "/images/ceylon-cinnamon-peels.jpg",
+      "A shelf-ready expression of Sri Lanka's most distinctive spice. Thin, layered Ceylon cinnamon quills are selected for their gentle sweetness and packed in elegant pouches designed for everyday rituals, gifting and specialty retail.",
+    price: "Shop on Shopify",
+    size: "50 g and 100 g",
+    badge: "Signature",
+    image: "/images/ceynavera-heritage-pouches.png",
     imagePosition: "center",
-    notes: ["Citrus-sweet aroma", "Low-coumarin Ceylon variety", "Packed in resealable pouches"],
-    uses: ["Tea and infusions", "Rice and curries", "Poached fruit", "Mulled drinks"],
+    notes: ["Thin, layered true cinnamon", "Warm, delicate aroma", "Resealable heritage pouches"],
+    uses: ["Tea and infusions", "Curries and rice", "Desserts", "Gifting"],
     specs: [
-      { label: "Origin", value: "Southern and Central Sri Lanka" },
-      { label: "Grade", value: "Alba and C5 special lots" },
-      { label: "Shelf life", value: "24 months from packing" }
+      { label: "Origin", value: "Sri Lanka" },
+      { label: "Botanical name", value: "Cinnamomum verum" },
+      { label: "Available sizes", value: "50 g and 100 g" }
     ]
   },
   {
-    name: "Ceylon Cinnamon Powder",
-    slug: "ceylon-cinnamon-powder",
+    name: "Ceylon Cinnamon Gift Carton",
+    slug: "ceylon-cinnamon-gift-carton",
+    category: "Gift collection",
+    description: "Hand-rolled Ceylon cinnamon sticks in a presentation carton inspired by craft.",
+    longDescription:
+      "A giftable carton that places the hands behind Ceylon cinnamon at the centre of the story. The windowed pack reveals the natural quills inside while the tactile paper, botanical illustration and cord closure create a memorable shelf presence.",
+    price: "Shop on Shopify",
+    size: "50 g",
+    badge: "Gift ready",
+    image: "/images/ceynavera-gift-carton.png",
+    imagePosition: "center",
+    notes: ["Presentation-ready format", "Visible natural quills", "Sri Lankan craft story"],
+    uses: ["Corporate gifting", "Host gifts", "Premium hampers", "Specialty retail"],
+    specs: [
+      { label: "Origin", value: "Sri Lanka" },
+      { label: "Product", value: "Ceylon cinnamon sticks" },
+      { label: "Net weight", value: "50 g" }
+    ]
+  },
+  {
+    name: "Ceylon Cinnamon Powder Tins",
+    slug: "ceylon-cinnamon-powder-tins",
     category: "Ground cinnamon",
-    description:
-      "Freshly milled Ceylon cinnamon powder for coffee, baking, smoothies, and oats.",
+    description: "Finely ground Ceylon cinnamon in collectible, copper-finished pantry tins.",
     longDescription:
-      "Milled in small batches from fragrant Ceylon quills, this powder is designed for daily pantry use without the sharp heat of cassia. It blends smoothly into warm drinks and gives desserts a soft, rounded finish.",
-    price: "$14",
-    size: "100 g jar",
-    badge: "Fresh milled",
-    image: "/images/ceylon-cinnamon-powder.jpg",
+      "Fragrant Ceylon cinnamon powder in a durable pantry format designed to protect aroma and elevate the everyday ritual. The warm copper lid and illustrated label make the tins feel at home in considered kitchens and premium retail displays.",
+    price: "Shop on Shopify",
+    size: "50 g and 100 g",
+    badge: "Pantry essential",
+    image: "/images/ceynavera-cinnamon-tins.png",
     imagePosition: "center",
-    notes: ["Fine texture", "Naturally warm sweetness", "Batch coded for freshness"],
-    uses: ["Coffee and cacao", "Baking blends", "Breakfast bowls", "Wellness tonics"],
+    notes: ["Fine, versatile texture", "Warm natural sweetness", "Reusable metal tins"],
+    uses: ["Coffee and cacao", "Baking", "Breakfast bowls", "Spice blends"],
     specs: [
-      { label: "Origin", value: "Sri Lankan Ceylon quills" },
-      { label: "Texture", value: "Fine powder" },
-      { label: "Packing", value: "Amber jar or food-service pouch" }
+      { label: "Origin", value: "Sri Lanka" },
+      { label: "Format", value: "Fine ground powder" },
+      { label: "Available sizes", value: "50 g and 100 g" }
     ]
   },
   {
-    name: "Cinnamon Leaf Oil",
-    slug: "cinnamon-leaf-oil",
-    category: "Essential oil",
-    description:
-      "Steam-distilled cinnamon leaf oil for aromatic, cosmetic, and formulation use.",
+    name: "Ceylon Cinnamon Leaf Oil",
+    slug: "ceylon-cinnamon-leaf-oil",
+    category: "Aromatic oil",
+    description: "Steam-distilled cinnamon leaf oil in retail and discovery sizes.",
     longDescription:
-      "Our cinnamon leaf oil is produced from carefully selected leaves and held for quality review before release. It is suited to professional buyers and makers who need a warm spice profile with clear documentation and responsible handling guidance.",
-    price: "$22",
-    size: "15 ml bottle",
-    badge: "Aromatic grade",
-    image: "/images/cinnamon-leaf-oil.jpg",
+      "A warm, aromatic leaf oil distilled in Sri Lanka and presented in amber glass with protective cartons. The 10 ml and 30 ml formats suit discovery, formulation sampling and carefully guided aromatic use.",
+    price: "Shop on Shopify",
+    size: "10 ml and 30 ml",
+    badge: "Steam distilled",
+    image: "/images/ceynavera-leaf-oil.png",
     imagePosition: "center",
-    notes: ["Steam distilled", "Warm clove-cinnamon profile", "Documentation available for bulk lots"],
-    uses: ["Aromatherapy blends", "Soap making", "Natural perfumery", "Formulation sampling"],
+    notes: ["Steam-distilled leaf oil", "Protective amber glass", "Warm spice aroma"],
+    uses: ["Aromatic blends", "Soap making", "Natural perfumery", "Formulation samples"],
     specs: [
       { label: "Origin", value: "Sri Lanka" },
       { label: "Method", value: "Steam distillation" },
-      { label: "Handling", value: "Dilute before topical use" }
-    ]
-  },
-  {
-    name: "Cinnamon Feathering",
-    slug: "cinnamon-feathering",
-    category: "Bulk ingredient",
-    description:
-      "Aromatic feathering from trimmed Ceylon cinnamon bark for tea, extracts, and spice blends.",
-    longDescription:
-      "Cinnamon feathering is the fine bark trim collected during quill preparation. Ceynnamon supplies clean, aromatic feathering for bulk tea houses, extract makers, spice mills, and brands that need dependable Ceylon cinnamon character at scale.",
-    price: "Bulk quote",
-    size: "5 kg and 25 kg cartons",
-    badge: "Bulk ready",
-    image: "/images/sri-lanka-cinnamon-peeling.jpg",
-    imagePosition: "52% center",
-    notes: ["Efficient ingredient format", "Strong aromatic yield", "Export documentation available"],
-    uses: ["Tea blends", "Extract production", "Spice grinding", "Food-service infusions"],
-    specs: [
-      { label: "Origin", value: "Sri Lanka" },
-      { label: "Format", value: "Clean bark feathering" },
-      { label: "MOQ", value: "Available by request" }
+      { label: "Available sizes", value: "10 ml and 30 ml" }
     ]
   }
 ];

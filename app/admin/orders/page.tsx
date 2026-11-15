@@ -9,7 +9,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 
 export const metadata: Metadata = {
   title: "Order Management",
-  description: "View and update Ceynnamon retail orders."
+  description: "View and update Ceynavera retail orders."
 };
 
 type OrderWithItems = Tables<"orders"> & { items: Tables<"order_items">[] };

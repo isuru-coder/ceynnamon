@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteUrl}/shop/${product.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
-    priority: product.slug === "cinnamon-feathering" ? 0.72 : 0.82
+    priority: 0.82
   }));
   const blogRoutes: MetadataRoute.Sitemap = getPublishedBlogPosts().map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,

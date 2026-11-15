@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "PayHere Payment Successful",
   description:
-    "Your Ceynnamon PayHere payment was received. We will confirm your Sri Lankan retail order shortly."
+    "Your Ceynavera PayHere payment was received. We will confirm your Sri Lankan retail order shortly."
 };
 
 type PayHereSuccessPageProps = {
@@ -28,7 +28,7 @@ export default async function PayHereSuccessPage({ searchParams }: PayHereSucces
             PayHere payment received.
           </h1>
           <p className="mt-4 text-base leading-7 text-muted-foreground">
-            Thank you for your Ceynnamon order. PayHere will notify us securely,
+            Thank you for your Ceynavera order. PayHere will notify us securely,
             and your order will be marked as paid once the server notification is
             verified.
           </p>
@@ -42,7 +42,7 @@ export default async function PayHereSuccessPage({ searchParams }: PayHereSucces
               <Link href="/shop">Continue shopping</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/contact">Contact Ceynnamon</Link>
+              <Link href="/contact">Contact Ceynavera</Link>
             </Button>
           </div>
         </CardContent>

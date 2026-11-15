@@ -11,7 +11,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 
 export const metadata: Metadata = {
   title: "Product Management",
-  description: "Create and manage Ceynnamon retail and bulk products."
+  description: "Create and manage Ceynavera retail and bulk products."
 };
 
 async function getData() {

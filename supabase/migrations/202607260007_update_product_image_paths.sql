@@ -5,7 +5,7 @@ set
 from public.products
 join (
   values
-    ('ceylon-cinnamon-sticks', '/images/ceylon-cinnamon-peels.jpg', 'Sri Lankan Ceylon cinnamon peels with a cinnamon cutting knife'),
+    ('ceylon-cinnamon-sticks', '/images/ceynnamon-cinnamon-sticks-pack.png', 'Ceynavera premium Ceylon cinnamon sticks pack with Sri Lankan cinnamon quills'),
     ('ceylon-cinnamon-powder', '/images/ceylon-cinnamon-powder.jpg', 'Ceylon cinnamon powder in a bowl'),
     ('cinnamon-leaf-oil', '/images/cinnamon-leaf-oil.jpg', 'Cinnamon leaf oil bottle'),
     ('cinnamon-feathering', '/images/sri-lanka-cinnamon-peeling.jpg', 'Sri Lankan cinnamon bark being peeled for Ceylon cinnamon production')

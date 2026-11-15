@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { createCheckoutOrder, type CheckoutResult } from "@/app/checkout/actions";
 import { formatCartMoney, useCart } from "@/components/commerce/cart-provider";
@@ -27,7 +27,6 @@ const emptyShippingAddress: ShippingAddress = {
 
 export function CheckoutForm() {
   const { items, subtotal, currency, isSyncing } = useCart();
-  const payHereFormRef = useRef<HTMLFormElement>(null);
   const [customer, setCustomer] = useState(emptyCustomer);
   const [shippingAddress, setShippingAddress] = useState(emptyShippingAddress);
   const [notes, setNotes] = useState("");
@@ -62,10 +61,8 @@ export function CheckoutForm() {
 
       setResult(checkoutResult);
 
-      if (checkoutResult.ok && checkoutResult.payHere) {
-        window.setTimeout(() => {
-          payHereFormRef.current?.submit();
-        }, 0);
+      if (checkoutResult.ok && checkoutResult.payPal) {
+        window.location.assign(checkoutResult.payPal.approvalUrl);
       }
     });
   }
@@ -77,11 +74,11 @@ export function CheckoutForm() {
           Checkout
         </p>
         <h1 className="mt-3 font-display text-5xl text-cinnamon-900 md:text-6xl">
-          Confirm your Ceynnamon order.
+          Confirm your Ceynavera order.
         </h1>
         <p className="mt-5 text-lg leading-8 text-muted-foreground">
           Checkout is protected by Supabase Auth. Your cart is saved to your
-          customer account before payment, then Ceynnamon prepares the order and
+          customer account before payment, then Ceynavera prepares the order and
           confirms shipping.
         </p>
       </div>
@@ -91,7 +88,7 @@ export function CheckoutForm() {
           <CardContent className="p-7">
             <CheckCircle2 className="h-9 w-9 text-leaf-500" />
             <h2 className="mt-5 font-display text-3xl text-cinnamon-900">
-              PayHere checkout prepared.
+              PayPal checkout prepared.
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               {result.message}
@@ -99,15 +96,10 @@ export function CheckoutForm() {
             <p className="mt-4 rounded-md bg-gold-100 px-4 py-3 text-sm font-semibold text-cinnamon-900">
               Order number: {result.orderNumber}
             </p>
-            {result.payHere ? (
-              <form ref={payHereFormRef} method="post" action={result.payHere.actionUrl}>
-                {Object.entries(result.payHere.fields).map(([name, value]) => (
-                  <input key={name} type="hidden" name={name} value={value} />
-                ))}
-                <Button className="mt-6" type="submit">
-                  Continue to PayHere
-                </Button>
-              </form>
+            {result.payPal ? (
+              <Button asChild className="mt-6">
+                <Link href={result.payPal.approvalUrl}>Continue to PayPal</Link>
+              </Button>
             ) : (
               <Button asChild className="mt-6">
                 <Link href="/shop">Continue shopping</Link>
@@ -273,7 +265,7 @@ export function CheckoutForm() {
 
               {isSyncing ? (
                 <p className="mt-4 rounded-md bg-gold-100 px-4 py-3 text-sm text-cinnamon-900">
-                  Saving your cart to your Ceynnamon account...
+                  Saving your cart to your Ceynavera account...
                 </p>
               ) : null}
 
@@ -282,7 +274,7 @@ export function CheckoutForm() {
                 disabled={!canCheckout || isPending}
                 onClick={submitCheckout}
               >
-                {isPending ? "Preparing PayHere..." : "Pay with PayHere"}
+                {isPending ? "Preparing PayPal..." : "Pay with PayPal"}
               </Button>
               <Button asChild className="mt-2 w-full" variant="outline">
                 <Link href="/cart">Back to cart</Link>

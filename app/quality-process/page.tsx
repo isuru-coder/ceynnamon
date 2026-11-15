@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/commerce/page-hero";
 import { SectionHeading } from "@/components/commerce/section-heading";
@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/commerce/section-heading";
 export const metadata: Metadata = {
   title: "Quality and Process",
   description:
-    "See how Ceynnamon sources, cures, grades, packs, and documents premium Sri Lankan Ceylon cinnamon."
+    "See how Ceynavera sources, cures, grades, packs, and documents premium Sri Lankan Ceylon cinnamon."
 };
 
 export default function QualityProcessPage() {

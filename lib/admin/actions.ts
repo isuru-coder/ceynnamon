@@ -105,7 +105,7 @@ export async function uploadProductImageAction(productId: string, formData: Form
   const { error } = await supabase.from("product_images").insert({
     product_id: productId,
     storage_path: storagePath,
-    alt_text: stringValue(formData, "alt_text") || "Ceynnamon product image",
+    alt_text: stringValue(formData, "alt_text") || "Ceynavera product image",
     sort_order: Number(stringValue(formData, "sort_order") || 0),
     is_primary: booleanValue(formData, "is_primary")
   } as never);
@@ -147,7 +147,7 @@ export async function createBlogPostAction(formData: FormData) {
     slug: stringValue(formData, "slug"),
     excerpt: stringValue(formData, "excerpt"),
     content: stringValue(formData, "content"),
-    author_name: stringValue(formData, "author_name") || "Ceynnamon Team",
+    author_name: stringValue(formData, "author_name") || "Ceynavera Team",
     category: nullableString(formData, "category"),
     cover_image_path: nullableString(formData, "cover_image_path"),
     is_published: booleanValue(formData, "is_published"),
@@ -168,7 +168,7 @@ export async function updateBlogPostAction(postId: string, formData: FormData) {
       slug: stringValue(formData, "slug"),
       excerpt: stringValue(formData, "excerpt"),
       content: stringValue(formData, "content"),
-      author_name: stringValue(formData, "author_name") || "Ceynnamon Team",
+      author_name: stringValue(formData, "author_name") || "Ceynavera Team",
       category: nullableString(formData, "category"),
       cover_image_path: nullableString(formData, "cover_image_path"),
       is_published: booleanValue(formData, "is_published"),

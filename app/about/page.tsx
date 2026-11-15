@@ -1,11 +1,11 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { PageHero } from "@/components/commerce/page-hero";
 import { SectionHeading } from "@/components/commerce/section-heading";
 
 export const metadata: Metadata = {
-  title: "About Ceynnamon",
+  title: "About Ceynavera",
   description:
-    "Learn about Ceynnamon, a Sri Lankan Ceylon cinnamon brand built around premium sourcing, wellness rituals, and export-ready quality."
+    "Learn about Ceynavera, a Sri Lankan Ceylon cinnamon brand built around premium sourcing, wellness rituals, and export-ready quality."
 };
 
 export default function AboutPage() {
@@ -14,9 +14,9 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="A Sri Lankan cinnamon brand with a quieter standard of luxury."
-        copy="Ceynnamon was created to make true Ceylon cinnamon feel as considered as the best wellness, tea, and pantry brands in the world: beautiful enough for retail, disciplined enough for commercial buyers, and honest about origin."
-        imageSrc="/images/sri-lanka-cinnamomum-verum.jpg"
-        imageAlt="Cinnamomum verum plants growing in Sri Lanka"
+        copy="Ceynavera was created to make true Ceylon cinnamon feel as considered as the best wellness, tea, and pantry brands in the world: beautiful enough for retail, disciplined enough for commercial buyers, and honest about origin."
+        imageSrc="/images/ceynavera-gift-carton.png"
+        imageAlt="Ceynavera Ceylon cinnamon gift carton"
         imagePosition="center"
       />
 
@@ -29,7 +29,7 @@ export default function AboutPage() {
         <div className="space-y-6 text-base leading-8 text-muted-foreground">
           <p>
             Sri Lanka has supplied cinnamon to the world for generations, but
-            many buyers still meet it as an anonymous commodity. Ceynnamon is
+            many buyers still meet it as an anonymous commodity. Ceynavera is
             building a brand around the details that matter: variety, grade,
             freshness, handling, and the difference between Ceylon cinnamon and
             harsher cassia substitutes.

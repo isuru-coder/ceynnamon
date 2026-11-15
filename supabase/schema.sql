@@ -1,4 +1,4 @@
--- Ceynnamon uses ordered Supabase migration files as the source of truth.
+-- Ceynavera uses ordered Supabase migration files as the source of truth.
 -- Run the files in supabase/migrations in filename order:
 --
 -- 1. 202607250001_create_ecommerce_schema.sql

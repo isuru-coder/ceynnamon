@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check } from "lucide-react";
-import { AddToCartButton } from "@/components/commerce/add-to-cart-button";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ProductImageZoom } from "@/components/commerce/product-image-zoom";
 import {
   getStorefrontProductBySlug,
   getStorefrontProductSlugs
@@ -12,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { shopifyProductUrl } from "@/lib/shopify";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     title: product.name,
     description: product.shortDescription,
     openGraph: {
-      title: `${product.name} | Ceynnamon`,
+      title: `${product.name} | Ceynavera`,
       description: product.shortDescription,
       images: [product.image]
     }
@@ -53,23 +53,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <section className="container grid gap-10 py-12 md:grid-cols-[1fr_0.9fr] md:py-20">
-        <div className="relative min-h-[420px] overflow-hidden rounded-md bg-cinnamon-50 shadow-premium md:min-h-[620px]">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            priority
-            className="object-cover"
-            style={{ objectPosition: product.imagePosition }}
-            sizes="(min-width: 768px) 52vw, 100vw"
-          />
-        </div>
+      <section className="container grid gap-10 py-10 md:grid-cols-[minmax(0,1.08fr)_0.92fr] md:py-20">
+        <ProductImageZoom
+          src={product.image}
+          alt={product.imageAlt}
+          imagePosition={product.imagePosition}
+          priority
+        />
         <div className="self-center">
           <Button asChild variant="ghost" className="mb-5 px-0 text-muted-foreground hover:bg-transparent">
             <Link href="/shop">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to shop
+              Back to products
             </Link>
           </Button>
           <Badge className="mb-5 border-gold-300/70 bg-white/80 text-cinnamon-700">
@@ -82,14 +77,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             {product.description}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <p className="font-display text-4xl text-cinnamon-800">{product.displayPrice}</p>
             {product.weight ? (
               <p className="rounded-full bg-gold-100 px-4 py-2 text-sm font-semibold text-cinnamon-800">
                 {product.weight}
               </p>
             ) : null}
+            <p className="text-sm text-muted-foreground">Retail checkout is handled securely by Shopify.</p>
           </div>
-          <AddToCartButton product={product} size="lg" className="mt-8 w-full sm:w-auto" />
+          <Button asChild size="lg" className="mt-8 w-full rounded-full sm:w-auto">
+            <a href={shopifyProductUrl(product.slug)} target="_blank" rel="noreferrer">
+              Shop this product <ArrowUpRight className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
         </div>
       </section>
 

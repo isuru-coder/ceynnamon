@@ -1,7 +1,7 @@
-﻿import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import type { Database, Json, Tables, TablesInsert } from "@/lib/supabase/database.types";
 
-type CeynnamonClient = Awaited<ReturnType<typeof createClient>>;
+type CeynaveraClient = Awaited<ReturnType<typeof createClient>>;
 
 export type Category = Tables<"categories">;
 export type Product = Tables<"products">;
@@ -47,12 +47,13 @@ export type CreateOrderInput = {
   items: Array<Omit<TablesInsert<"order_items">, "order_id"> & { order_id?: string }>;
 };
 
-export type MarkOrderPaidInput = {
-  stripeCheckoutSessionId: string;
-  stripePaymentIntentId?: string | null;
+export type MarkPayPalOrderPaidInput = {
+  paypalOrderId: string;
+  paypalCaptureId?: string | null;
+  paypalStatus?: string | null;
 };
 
-async function getClient(client?: CeynnamonClient): Promise<CeynnamonClient> {
+async function getClient(client?: CeynaveraClient): Promise<CeynaveraClient> {
   return client ?? (await createClient());
 }
 
@@ -60,7 +61,7 @@ function mapProduct(product: Product & { category: Category | null; images: Prod
   return product as ProductWithRelations;
 }
 
-export async function getCategories(client?: CeynnamonClient) {
+export async function getCategories(client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("categories")
@@ -79,7 +80,7 @@ export async function getProducts(
     featured?: boolean;
     productType?: Database["public"]["Enums"]["product_type"];
   } = {},
-  client?: CeynnamonClient
+  client?: CeynaveraClient
 ) {
   const supabase = await getClient(client);
   let categoryId: string | undefined;
@@ -123,11 +124,11 @@ export async function getProducts(
   );
 }
 
-export async function getFeaturedProducts(client?: CeynnamonClient) {
+export async function getFeaturedProducts(client?: CeynaveraClient) {
   return getProducts({ featured: true }, client);
 }
 
-export async function getProductBySlug(slug: string, client?: CeynnamonClient) {
+export async function getProductBySlug(slug: string, client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("products")
@@ -140,7 +141,7 @@ export async function getProductBySlug(slug: string, client?: CeynnamonClient) {
   return mapProduct(data as Product & { category: Category | null; images: ProductImage[] });
 }
 
-export async function getProductImages(productId: string, client?: CeynnamonClient) {
+export async function getProductImages(productId: string, client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("product_images")
@@ -153,7 +154,7 @@ export async function getProductImages(productId: string, client?: CeynnamonClie
   return data as ProductImage[];
 }
 
-export async function submitBulkInquiry(input: BulkInquiryInput, client?: CeynnamonClient) {
+export async function submitBulkInquiry(input: BulkInquiryInput, client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("bulk_inquiries")
@@ -165,7 +166,7 @@ export async function submitBulkInquiry(input: BulkInquiryInput, client?: Ceynna
   return data as BulkInquiry;
 }
 
-export async function getPublishedBlogPosts(client?: CeynnamonClient) {
+export async function getPublishedBlogPosts(client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("blog_posts")
@@ -178,7 +179,7 @@ export async function getPublishedBlogPosts(client?: CeynnamonClient) {
   return data as BlogPost[];
 }
 
-export async function getBlogPostBySlug(slug: string, client?: CeynnamonClient) {
+export async function getBlogPostBySlug(slug: string, client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("blog_posts")
@@ -192,7 +193,7 @@ export async function getBlogPostBySlug(slug: string, client?: CeynnamonClient) 
   return data as BlogPost;
 }
 
-export async function getFeaturedTestimonials(client?: CeynnamonClient) {
+export async function getFeaturedTestimonials(client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("testimonials")
@@ -205,7 +206,7 @@ export async function getFeaturedTestimonials(client?: CeynnamonClient) {
   return data as Testimonial[];
 }
 
-export async function getPublicWebsiteSettings(client?: CeynnamonClient) {
+export async function getPublicWebsiteSettings(client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("website_settings")
@@ -221,7 +222,7 @@ export async function getPublicWebsiteSettings(client?: CeynnamonClient) {
   }, {});
 }
 
-export async function getUserCart(userId: string, client?: CeynnamonClient) {
+export async function getUserCart(userId: string, client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("carts")
@@ -235,7 +236,7 @@ export async function getUserCart(userId: string, client?: CeynnamonClient) {
 
 export async function createUserCart(
   input: TablesInsert<"carts">,
-  client?: CeynnamonClient
+  client?: CeynaveraClient
 ) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
@@ -250,7 +251,7 @@ export async function createUserCart(
 
 export async function upsertCartItem(
   input: TablesInsert<"cart_items">,
-  client?: CeynnamonClient
+  client?: CeynaveraClient
 ) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
@@ -263,7 +264,7 @@ export async function upsertCartItem(
   return data as CartItem & { product: Product | null };
 }
 
-export async function getOrderByNumber(orderNumber: string, client?: CeynnamonClient) {
+export async function getOrderByNumber(orderNumber: string, client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("orders")
@@ -275,7 +276,7 @@ export async function getOrderByNumber(orderNumber: string, client?: CeynnamonCl
   return data as OrderWithItems;
 }
 
-export async function createOrder(input: CreateOrderInput, client?: CeynnamonClient) {
+export async function createOrder(input: CreateOrderInput, client?: CeynaveraClient) {
   const supabase = await getClient(client);
   const order = {
     ...input.order,
@@ -306,17 +307,19 @@ export async function createOrder(input: CreateOrderInput, client?: CeynnamonCli
   } satisfies OrderWithItems;
 }
 
-export async function updateOrderStripeSession(
+export async function updateOrderPayPalOrder(
   orderId: string,
-  stripeCheckoutSessionId: string,
-  client?: CeynnamonClient
+  paypalOrderId: string,
+  paypalStatus?: string | null,
+  client?: CeynaveraClient
 ) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("orders")
     .update({
-      stripe_checkout_session_id: stripeCheckoutSessionId,
-      payment_provider: "stripe"
+      paypal_order_id: paypalOrderId,
+      paypal_status: paypalStatus ?? null,
+      payment_provider: "paypal"
     } as never)
     .eq("id", orderId)
     .select("*")
@@ -326,17 +329,21 @@ export async function updateOrderStripeSession(
   return data as Order;
 }
 
-export async function markOrderPaid(input: MarkOrderPaidInput, client?: CeynnamonClient) {
+export async function markPayPalOrderPaid(
+  input: MarkPayPalOrderPaidInput,
+  client?: CeynaveraClient
+) {
   const supabase = await getClient(client);
   const { data, error } = await supabase
     .from("orders")
     .update({
       status: "paid",
-      stripe_payment_intent_id: input.stripePaymentIntentId ?? null,
-      payment_provider: "stripe",
+      paypal_capture_id: input.paypalCaptureId ?? null,
+      paypal_status: input.paypalStatus ?? "COMPLETED",
+      payment_provider: "paypal",
       paid_at: new Date().toISOString()
     } as never)
-    .eq("stripe_checkout_session_id", input.stripeCheckoutSessionId)
+    .eq("paypal_order_id", input.paypalOrderId)
     .select("*")
     .single();
 

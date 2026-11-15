@@ -15,7 +15,7 @@ export function ProductImageForm({ productId }: { productId: string }) {
             <input name="image" type="file" accept="image/png,image/jpeg,image/webp,image/avif" className="text-sm" />
           </Field>
           <Field label="Alt text">
-            <TextInput name="alt_text" placeholder="Ceynnamon Ceylon cinnamon product" />
+            <TextInput name="alt_text" placeholder="Ceynavera Ceylon cinnamon product" />
           </Field>
           <Field label="Sort order">
             <TextInput name="sort_order" type="number" defaultValue={0} />

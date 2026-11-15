@@ -1,52 +1,41 @@
 import Link from "next/link";
-import { Menu } from "lucide-react";
-import { CartButton } from "@/components/commerce/cart-button";
-import { AuthStatus } from "@/components/site/auth-status";
+import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/site/brand-logo";
+import { MobileMenu } from "@/components/site/mobile-menu";
 import { Button } from "@/components/ui/button";
-import { hasSupabaseEnv } from "@/lib/env";
-import { createClient } from "@/lib/supabase/server";
+import { shopifyCollectionUrl } from "@/lib/shopify";
 
 const navItems = [
-  { href: "/shop", label: "Shop" },
-  { href: "/bulk-supply", label: "Bulk" },
-  { href: "/about", label: "About" },
+  { href: "/shop", label: "Products" },
+  { href: "/about", label: "Our story" },
   { href: "/quality-process", label: "Quality" },
-  { href: "/blog", label: "Blog" },
+  { href: "/bulk-supply", label: "Bulk supply" },
+  { href: "/blog", label: "Journal" },
   { href: "/contact", label: "Contact" }
 ];
 
-export async function Header() {
-  let initialUser = null;
-
-  if (hasSupabaseEnv()) {
-    const supabase = await createClient();
-    const {
-      data: { user }
-    } = await supabase.auth.getUser();
-
-    initialUser = user ? { id: user.id, email: user.email } : null;
-  }
-
+export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-xl">
-      <div className="container flex h-20 items-center justify-between gap-5">
-        <Link href="/" className="shrink-0" aria-label="Ceynnamon home">
-          <BrandLogo priority className="h-12 max-w-[168px] sm:h-14 sm:max-w-[196px]" />
+    <header className="sticky top-0 z-40 border-b border-cinnamon-200/60 bg-[#fbf6ef]/90 backdrop-blur-xl">
+      <div className="container flex h-[5.25rem] items-center justify-between gap-5">
+        <Link href="/" className="shrink-0" aria-label="Ceynavera home">
+          <BrandLogo priority className="h-[3.5rem] max-w-[172px] sm:h-[4rem] sm:max-w-[198px]" />
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex">
+        <nav className="hidden items-center gap-6 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-cinnamon-700 lg:flex">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="transition hover:text-cinnamon-800">
+            <Link key={item.href} href={item.href} className="transition hover:text-cinnamon-500">
               {item.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" aria-label="Open menu" className="lg:hidden">
-            <Menu className="h-5 w-5" />
+          <MobileMenu items={navItems} />
+          <Button asChild className="hidden rounded-full px-5 sm:inline-flex">
+            <a href={shopifyCollectionUrl} target="_blank" rel="noreferrer">
+              Shop online
+              <ArrowUpRight className="ml-2 h-4 w-4" />
+            </a>
           </Button>
-          <AuthStatus initialUser={initialUser} />
-          <CartButton />
         </div>
       </div>
     </header>

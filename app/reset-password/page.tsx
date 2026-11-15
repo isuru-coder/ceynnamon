@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = {
   title: "Reset Password",
   description:
-    "Create a new password for your Ceynnamon customer account after Supabase password recovery."
+    "Create a new password for your Ceynavera customer account after Supabase password recovery."
 };
 
 export default async function ResetPasswordPage() {

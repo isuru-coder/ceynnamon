@@ -21,8 +21,8 @@ export const bulkSupplyProducts: BulkSupplyProduct[] = [
       "Hand-rolled Sri Lankan quills for premium retail packs, gifting ranges, specialty food-service, and spice importers.",
     moq: "From 25 kg by grade",
     packaging: "Inner poly, carton packs, pouch-ready options",
-    image: "/images/ceylon-cinnamon-peels.jpg",
-    imageAlt: "Sri Lankan Ceylon cinnamon peels for quill supply",
+    image: "/images/ceynavera-heritage-pouches.png",
+    imageAlt: "Ceynavera Ceylon cinnamon quill pouch formats",
     imagePosition: "center"
   },
   {
@@ -33,8 +33,8 @@ export const bulkSupplyProducts: BulkSupplyProduct[] = [
       "Freshly milled powder for tea blends, bakery programs, wellness brands, beverage makers, and private label packing.",
     moq: "From 50 kg",
     packaging: "Food-service pouches, bulk bags, private label by request",
-    image: "/images/ceylon-cinnamon-powder.jpg",
-    imageAlt: "Fine Ceylon cinnamon powder for bulk supply",
+    image: "/images/ceynavera-cinnamon-tins.png",
+    imageAlt: "Ceynavera Ceylon cinnamon powder portfolio",
     imagePosition: "center"
   },
   {
@@ -45,8 +45,8 @@ export const bulkSupplyProducts: BulkSupplyProduct[] = [
       "Warm spice leaf oil for natural fragrance, soap, cosmetic formulation, and aromatherapy supply programs.",
     moq: "From 1 liter",
     packaging: "Aluminium bottles, HDPE drums, sample vials",
-    image: "/images/cinnamon-leaf-oil.jpg",
-    imageAlt: "Cinnamon leaf oil bottle for bulk sampling",
+    image: "/images/ceynavera-leaf-oil.png",
+    imageAlt: "Ceynavera cinnamon leaf oil bottles and cartons",
     imagePosition: "center"
   },
   {

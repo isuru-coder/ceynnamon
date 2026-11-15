@@ -11,7 +11,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 
 export const metadata: Metadata = {
   title: "Blog Management",
-  description: "Create, edit, and publish Ceynnamon blog posts."
+  description: "Create, edit, and publish Ceynavera blog posts."
 };
 
 async function getPosts() {

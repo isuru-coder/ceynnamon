@@ -1,37 +1,34 @@
 ﻿import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { CartDrawer } from "@/components/commerce/cart-drawer";
-import { CartProvider } from "@/components/commerce/cart-provider";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ceynnamonglobal.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ceynavera.com"),
   title: {
-    default: "Ceynnamon | Pure Ceylon Cinnamon",
-    template: "%s | Ceynnamon"
+    default: "Ceynavera | Ceylon Cinnamon from Sri Lanka",
+    template: "%s | Ceynavera"
   },
   description:
-    "Premium Sri Lankan Ceylon cinnamon, sourced with care and crafted for daily wellness rituals.",
+    "A Sri Lankan Ceylon cinnamon house creating refined retail products and dependable bulk supply.",
   icons: {
     icon: [
       {
-        url: "/images/ceynnamon-favicon-logo.png",
-        type: "image/png",
-        sizes: "800x800"
+        url: "/images/ceynavera-logo.jpeg",
+        type: "image/jpeg"
       }
     ],
-    shortcut: "/images/ceynnamon-favicon-logo.png",
-    apple: "/images/ceynnamon-favicon-logo.png"
+    shortcut: "/images/ceynavera-logo.jpeg",
+    apple: "/images/ceynavera-logo.jpeg"
   },
   openGraph: {
-    title: "Ceynnamon | Pure Ceylon Cinnamon",
+    title: "Ceynavera | From Lankan lands, in trusted hands",
     description:
-      "Premium Sri Lankan Ceylon cinnamon for considered kitchens and wellness rituals.",
+      "Discover the Ceynavera portfolio of Ceylon cinnamon sticks, powder and leaf oil from Sri Lanka.",
     url: "/",
-    siteName: "Ceynnamon",
-    images: ["/images/ceylon-cinnamon-spices.jpg"],
+    siteName: "Ceynavera",
+    images: ["/images/ceynavera-heritage-pouches.png"],
     locale: "en_US",
     type: "website"
   }
@@ -41,12 +38,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className="font-sans antialiased">
-        <CartProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

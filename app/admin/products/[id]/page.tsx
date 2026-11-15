@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +14,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 
 export const metadata: Metadata = {
   title: "Edit Product",
-  description: "Edit a Ceynnamon product and upload product images."
+  description: "Edit a Ceynavera product and upload product images."
 };
 
 type PageProps = {

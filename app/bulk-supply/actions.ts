@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { hasSupabaseAdminEnv, hasSupabaseEnv } from "@/lib/env";
 import { getAdminNotificationEmail, hasEmailEnv, sendEmail } from "@/lib/email";
@@ -93,14 +93,14 @@ async function sendInquiryEmails(payload: BulkInquiryPayload, inquiryId: string)
   const adminEmail = getAdminNotificationEmail();
   const customerHtml = `
     <div style="font-family:Arial,sans-serif;color:#2c1812">
-      <h1 style="font-family:Georgia,serif;color:#5b2f21">We received your Ceynnamon bulk inquiry</h1>
-      <p>Thank you for contacting Ceynnamon. Our team will review your product, quantity, packaging, and export requirements before replying with the next step.</p>
+      <h1 style="font-family:Georgia,serif;color:#5b2f21">We received your Ceynavera bulk inquiry</h1>
+      <p>Thank you for contacting Ceynavera. Our team will review your product, quantity, packaging, and export requirements before replying with the next step.</p>
       ${tableHtml(payload)}
       <p style="margin-top:20px;color:#6d5b52">Inquiry reference: ${escapeHtml(inquiryId)}</p>
     </div>`;
   const adminHtml = `
     <div style="font-family:Arial,sans-serif;color:#2c1812">
-      <h1 style="font-family:Georgia,serif;color:#5b2f21">New Ceynnamon bulk inquiry</h1>
+      <h1 style="font-family:Georgia,serif;color:#5b2f21">New Ceynavera bulk inquiry</h1>
       ${tableHtml(payload)}
       <p style="margin-top:20px;color:#6d5b52">Inquiry ID: ${escapeHtml(inquiryId)}</p>
     </div>`;
@@ -108,7 +108,7 @@ async function sendInquiryEmails(payload: BulkInquiryPayload, inquiryId: string)
   await Promise.all([
     sendEmail({
       to: clean(payload.email),
-      subject: "Ceynnamon received your bulk inquiry",
+      subject: "Ceynavera received your bulk inquiry",
       html: customerHtml,
       replyTo: adminEmail
     }),

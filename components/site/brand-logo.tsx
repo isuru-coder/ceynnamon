@@ -9,12 +9,12 @@ type BrandLogoProps = {
 export function BrandLogo({ className, priority = false }: BrandLogoProps) {
   return (
     <Image
-      src="/images/ceynnamon-logo.png"
-      alt="Ceynnamon"
-      width={878}
-      height={290}
+      src="/images/ceynavera-logo.jpeg"
+      alt="Ceynavera — From Lankan lands, in trusted hands"
+      width={1600}
+      height={732}
       priority={priority}
-      className={cn("h-auto w-auto", className)}
+      className={cn("h-auto w-auto mix-blend-multiply", className)}
     />
   );
 }

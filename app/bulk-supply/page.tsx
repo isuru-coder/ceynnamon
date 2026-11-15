@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { BulkSupplyClient } from "@/components/bulk/bulk-supply-client";
 import { PageHero } from "@/components/commerce/page-hero";
@@ -16,9 +16,9 @@ export default function BulkSupplyPage() {
       <PageHero
         eyebrow="Bulk supply"
         title="Wholesale and export Ceylon cinnamon for serious buyers."
-        copy="Ceynnamon supports tea brands, spice companies, wellness labels, food manufacturers, distributors, and private label partners with Sri Lankan Ceylon cinnamon formats prepared for commercial supply."
-        imageSrc="/images/sri-lanka-cinnamon-bark.jpg"
-        imageAlt="Sri Lankan Ceylon cinnamon bark prepared for bulk supply"
+        copy="Ceynavera supports tea brands, spice companies, wellness labels, food manufacturers, distributors, and private label partners with Sri Lankan Ceylon cinnamon formats prepared for commercial supply."
+        imageSrc="/images/ceynavera-leaf-oil.png"
+        imageAlt="Ceynavera cinnamon leaf oil retail and commercial formats"
         imagePosition="center"
       />
 
@@ -32,7 +32,7 @@ export default function BulkSupplyPage() {
           {[
             ["1. Inquiry", "Share product format, target quantity, country, packing preference, and export needs."],
             ["2. Qualification", "We review grade, use case, lead time, and documentation needs before recommending a lot."],
-            ["3. Quote", "Ceynnamon sends pricing, MOQ, packing options, and sample availability for the selected format."],
+            ["3. Quote", "Ceynavera sends pricing, MOQ, packing options, and sample availability for the selected format."],
             ["4. Supply", "Approved lots move into packing, shipment coordination, and export documentation support."]
           ].map(([title, copy]) => (
             <div key={title} className="rounded-md border bg-white p-6 shadow-sm">

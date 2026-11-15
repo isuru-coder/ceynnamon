@@ -5,13 +5,13 @@
 :root {
   --font-sans: "Avenir Next", "Inter", "Segoe UI", sans-serif;
   --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --background: 38 47% 98%;
+  --background: 36 44% 97%;
   --foreground: 20 37% 13%;
   --card: 0 0% 100%;
   --card-foreground: 20 37% 13%;
   --popover: 0 0% 100%;
   --popover-foreground: 20 37% 13%;
-  --primary: 21 57% 28%;
+  --primary: 22 55% 25%;
   --primary-foreground: 38 47% 96%;
   --secondary: 35 44% 91%;
   --secondary-foreground: 21 46% 22%;
@@ -24,7 +24,7 @@
   --border: 32 28% 86%;
   --input: 32 28% 86%;
   --ring: 21 57% 28%;
-  --radius: 0.5rem;
+  --radius: 0.85rem;
 }
 
 * {
@@ -38,13 +38,34 @@ html {
 body {
   min-height: 100vh;
   background:
-    linear-gradient(180deg, rgba(251, 246, 241, 0.94), rgba(255, 255, 255, 0.88) 24rem),
-    radial-gradient(circle at top left, rgba(216, 185, 106, 0.16), transparent 32rem),
-    radial-gradient(circle at 85% 18%, rgba(102, 122, 93, 0.07), transparent 26rem),
+    linear-gradient(180deg, rgba(251, 246, 239, 0.98), rgba(255, 253, 249, 0.92) 28rem),
+    radial-gradient(circle at top left, rgba(199, 144, 104, 0.12), transparent 32rem),
     hsl(var(--background));
   color: hsl(var(--foreground));
   font-feature-settings: "rlig" 1, "calt" 1;
   text-rendering: optimizeLegibility;
+}
+
+.heritage-grid {
+  background-image:
+    linear-gradient(rgba(91, 47, 33, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 47, 33, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.product-float {
+  animation: product-float 7s ease-in-out infinite;
+}
+
+@keyframes product-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.4deg); }
+  50% { transform: translate3d(0, -12px, 0) rotate(0.4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .product-float { animation: none; }
 }
 
 ::selection {

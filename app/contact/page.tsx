@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { PageHero } from "@/components/commerce/page-hero";
 import { Button } from "@/components/ui/button";
@@ -12,9 +12,9 @@ const googleMapsEmbedUrl = `https://www.google.com/maps?q=${encodedLocation}&out
 const googleMapsLink = `https://www.google.com/maps/search/?api=1&query=${encodedLocation}`;
 
 export const metadata: Metadata = {
-  title: "Contact Ceynnamon",
+  title: "Contact Ceynavera",
   description:
-    "Contact Ceynnamon for retail orders, wholesale cinnamon supply, samples, export questions, and brand partnerships.",
+    "Contact Ceynavera for retail orders, wholesale cinnamon supply, samples, export questions, and brand partnerships.",
 };
 
 export default function ContactPage() {
@@ -24,8 +24,8 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Tell us what kind of cinnamon supply you need."
         copy="Whether you are buying for your kitchen, a specialty store, a tea blend, or a food manufacturing program, share the details and we will guide you toward the right Ceylon cinnamon format."
-        imageSrc="/images/cinnamon-leaf-oil.jpg"
-        imageAlt="Cinnamon leaf oil bottle for Ceynnamon inquiries"
+        imageSrc="/images/ceynavera-leaf-oil.png"
+        imageAlt="Cinnamon leaf oil bottle for Ceynavera inquiries"
         imagePosition="center"
       />
 
@@ -55,7 +55,7 @@ export default function ContactPage() {
 
           <div className="mt-7 overflow-hidden rounded-md border bg-cinnamon-50">
             <iframe
-              title="Ceynnamon location on Google Maps"
+              title="Ceynavera location on Google Maps"
               src={googleMapsEmbedUrl}
               className="h-72 w-full border-0"
               loading="lazy"

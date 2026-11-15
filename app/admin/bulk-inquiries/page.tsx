@@ -10,7 +10,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 export const metadata: Metadata = {
   title: "Bulk Inquiries Admin",
   description:
-    "Review Ceynnamon wholesale and export inquiries, update status, and add internal notes."
+    "Review Ceynavera wholesale and export inquiries, update status, and add internal notes."
 };
 
 async function getBulkInquiries() {

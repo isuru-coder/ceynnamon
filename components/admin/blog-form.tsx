@@ -19,7 +19,7 @@ export function BlogForm({ post }: { post?: Tables<"blog_posts"> }) {
           <Field label="Excerpt"><TextArea name="excerpt" defaultValue={post?.excerpt} rows={3} /></Field>
           <Field label="Content"><TextArea name="content" defaultValue={post?.content} rows={10} /></Field>
           <div className="grid gap-4 md:grid-cols-3">
-            <Field label="Author"><TextInput name="author_name" defaultValue={post?.author_name ?? "Ceynnamon Team"} /></Field>
+            <Field label="Author"><TextInput name="author_name" defaultValue={post?.author_name ?? "Ceynavera Team"} /></Field>
             <Field label="Category"><TextInput name="category" defaultValue={post?.category} /></Field>
             <Field label="Cover image path"><TextInput name="cover_image_path" defaultValue={post?.cover_image_path} /></Field>
           </div>

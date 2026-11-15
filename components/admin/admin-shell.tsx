@@ -26,7 +26,7 @@ export function AdminShell({
     <section className="container py-10">
       <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
         <aside className="h-fit rounded-md border bg-white p-4 shadow-sm">
-          <Link href="/admin" className="inline-flex" aria-label="Ceynnamon admin dashboard">
+          <Link href="/admin" className="inline-flex" aria-label="Ceynavera admin dashboard">
             <BrandLogo className="h-12 max-w-[178px]" />
           </Link>
           <p className="mt-1 text-xs text-muted-foreground">{userEmail}</p>

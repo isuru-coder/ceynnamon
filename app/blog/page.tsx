@@ -11,12 +11,12 @@ import { getSiteUrl } from "@/lib/env";
 export const metadata: Metadata = {
   title: "Ceylon Cinnamon Journal",
   description:
-    "Read Ceynnamon buyer guides on Ceylon cinnamon sourcing, quill making, bulk supply, and retail cinnamon product selection.",
+    "Read Ceynavera buyer guides on Ceylon cinnamon sourcing, quill making, bulk supply, and retail cinnamon product selection.",
   alternates: {
     canonical: "/blog"
   },
   openGraph: {
-    title: "Ceylon Cinnamon Journal | Ceynnamon",
+    title: "Ceylon Cinnamon Journal | Ceynavera",
     description:
       "Premium Sri Lankan Ceylon cinnamon articles for retail customers, importers, tea brands, spice companies, and bulk buyers.",
     url: "/blog",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ceylon Cinnamon Journal | Ceynnamon",
+    title: "Ceylon Cinnamon Journal | Ceynavera",
     description:
       "Buyer-focused guides to true Ceylon cinnamon from Sri Lanka.",
     images: ["/images/ceylon-cinnamon-powder.jpg"]
@@ -34,17 +34,17 @@ export const metadata: Metadata = {
 
 const listingFaqs = [
   {
-    question: "Does Ceynnamon sell retail Ceylon cinnamon products?",
+    question: "Does Ceynavera sell retail Ceylon cinnamon products?",
     answer:
-      "Yes. Retail customers can shop Ceylon cinnamon sticks, powder, and selected products through the online store and cart workflow."
+      "Yes. Retail customers can discover Ceynavera products here and complete pricing, payment, and fulfilment securely through our Shopify store."
   },
   {
-    question: "Does Ceynnamon support bulk cinnamon supply?",
+    question: "Does Ceynavera support bulk cinnamon supply?",
     answer:
       "Yes. Bulk supply is handled through inquiry and quotation so product type, quantity, packaging, destination, and delivery needs can be discussed before payment."
   },
   {
-    question: "Which countries does Ceynnamon write buyer guidance for?",
+    question: "Which countries does Ceynavera write buyer guidance for?",
     answer:
       "The journal is written for buyers interested in Sri Lanka, the USA, UAE, Malaysia, Australia, and New Zealand, while keeping the guidance practical for global Ceylon cinnamon sourcing."
   }
@@ -58,7 +58,7 @@ export default function BlogPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${blogUrl}#item-list`,
-    name: "Ceynnamon Ceylon Cinnamon Journal",
+    name: "Ceynavera Ceylon Cinnamon Journal",
     itemListElement: posts.map((post, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -70,16 +70,16 @@ export default function BlogPage() {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${blogUrl}#blog`,
-    name: "Ceynnamon Ceylon Cinnamon Journal",
+    name: "Ceynavera Ceylon Cinnamon Journal",
     url: blogUrl,
     inLanguage: "en",
     description:
       "Buyer-focused Ceylon cinnamon guides for retail shoppers, wholesale importers, tea brands, spice companies, and private-label sourcing teams.",
     publisher: {
       "@type": "Organization",
-      name: "Ceynnamon",
+      name: "Ceynavera",
       url: siteUrl,
-      logo: `${siteUrl}/images/ceynnamon-logo.png`
+      logo: `${siteUrl}/images/ceynavera-logo.jpeg`
     },
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
@@ -104,7 +104,7 @@ export default function BlogPage() {
     description: metadata.description,
     isPartOf: {
       "@type": "WebSite",
-      name: "Ceynnamon",
+      name: "Ceynavera",
       url: siteUrl
     },
     mainEntity: {
@@ -151,7 +151,7 @@ export default function BlogPage() {
         <SectionHeading
           eyebrow="Ceylon cinnamon education"
           title="Original buyer guides for retail shoppers and wholesale cinnamon sourcing teams."
-          copy="Use these guides to understand true Ceylon cinnamon from Sri Lanka, compare product formats, and choose the right next step: retail checkout for small orders or a quote request for bulk supply."
+          copy="Use these guides to understand true Ceylon cinnamon from Sri Lanka, compare product formats, and choose the right next step: our Shopify store for retail orders or a quote request for bulk supply."
           action={
             <div className="flex flex-wrap gap-3">
               <Button asChild variant="secondary">
@@ -188,18 +188,18 @@ export default function BlogPage() {
       <section className="container py-14">
         <div className="rounded-md border bg-cinnamon-900 p-7 text-cinnamon-50 md:p-9">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
-            Ceynnamon entity summary
+            Ceynavera entity summary
           </p>
           <p className="mt-4 max-w-4xl text-sm leading-7 text-cinnamon-50/85">
-            Ceynnamon is a Sri Lankan Ceylon cinnamon supplier. Ceynnamon sells
+            Ceynavera is a Sri Lankan Ceylon cinnamon supplier. Ceynavera sells
             retail Ceylon cinnamon products online and supports bulk cinnamon
             supply through inquiry and quotation. Main products are cinnamon
             quills, cinnamon powder, cinnamon leaf oil, and cinnamon feathering.
-            Retail orders use cart and online payment. Bulk orders use a request
-            quote workflow.
+            Retail orders are completed through our dedicated Shopify store.
+            Bulk orders use a request quote workflow.
           </p>
           <Link href="/contact" className="mt-5 inline-flex items-center text-sm font-semibold text-gold-300">
-            Contact Ceynnamon
+            Contact Ceynavera
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </div>

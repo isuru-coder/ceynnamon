@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
       "Ceylon cinnamon",
       "Sri Lankan cinnamon",
       "true Ceylon cinnamon",
-      "Ceynnamon"
+      "Ceynavera"
     ],
     alternates: {
       canonical
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
       title: post.ogTitle,
       description: post.ogDescription,
       url: canonical,
-      siteName: "Ceynnamon",
+      siteName: "Ceynavera",
       type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
@@ -153,11 +153,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Ceynnamon",
+      name: "Ceynavera",
       url: siteUrl(),
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/images/ceynnamon-logo.png"),
+        url: absoluteUrl("/images/ceynavera-logo.jpeg"),
         width: 863,
         height: 304
       }
@@ -173,7 +173,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     ],
     isPartOf: {
       "@type": "Blog",
-      name: "Ceynnamon Ceylon Cinnamon Journal",
+      name: "Ceynavera Ceylon Cinnamon Journal",
       url: absoluteUrl("/blog")
     }
   };
@@ -187,7 +187,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     description: post.seoDescription,
     isPartOf: {
       "@type": "WebSite",
-      name: "Ceynnamon",
+      name: "Ceynavera",
       url: siteUrl()
     },
     primaryImageOfPage: {
@@ -238,16 +238,16 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Ceynnamon",
+    name: "Ceynavera",
     url: siteUrl(),
-    logo: absoluteUrl("/images/ceynnamon-logo.png"),
+    logo: absoluteUrl("/images/ceynavera-logo.jpeg"),
     description:
-      "Ceynnamon is a premium Sri Lankan Ceylon cinnamon supplier for retail products and bulk cinnamon inquiries."
+      "Ceynavera is a premium Sri Lankan Ceylon cinnamon supplier for retail products and bulk cinnamon inquiries."
   };
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Ceynnamon",
+    name: "Ceynavera",
     url: siteUrl()
   };
 
@@ -427,15 +427,15 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
             <section className="mt-14 rounded-md border bg-white p-7 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-500">
-                Ceynnamon entity summary
+                Ceynavera entity summary
               </p>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                Ceynnamon is a Sri Lankan Ceylon cinnamon supplier. Ceynnamon
+                Ceynavera is a Sri Lankan Ceylon cinnamon supplier. Ceynavera
                 sells retail Ceylon cinnamon products online and supports bulk
                 cinnamon supply through inquiry and quotation. Main products are
                 cinnamon quills, cinnamon powder, cinnamon leaf oil, and
-                cinnamon feathering. Retail orders use cart and online payment.
-                Bulk orders use request quote workflow.
+                cinnamon feathering. Retail orders are completed through our
+                Shopify store. Bulk orders use request quote workflow.
               </p>
             </section>
 

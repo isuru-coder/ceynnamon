@@ -11,7 +11,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 
 export const metadata: Metadata = {
   title: "Testimonial Management",
-  description: "Manage Ceynnamon testimonials."
+  description: "Manage Ceynavera testimonials."
 };
 
 async function getTestimonials() {

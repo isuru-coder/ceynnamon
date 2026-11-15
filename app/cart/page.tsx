@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import { CartPageClient } from "@/components/commerce/cart-page-client";
+import { redirect } from "next/navigation";
+import { shopifyCollectionUrl } from "@/lib/shopify";
 
-export const metadata: Metadata = {
-  title: "Cart",
-  description:
-    "Review your Ceynnamon cart, update quantities, remove products, and continue to checkout."
-};
-
-export default function CartPage() {
-  return <CartPageClient />;
+export default function CartRedirectPage() {
+  redirect(shopifyCollectionUrl);
 }

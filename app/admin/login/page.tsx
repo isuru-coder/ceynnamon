@@ -3,7 +3,7 @@ import { LoginForm } from "@/components/admin/login-form";
 
 export const metadata: Metadata = {
   title: "Admin Login",
-  description: "Sign in to the Ceynnamon admin dashboard with Supabase Auth."
+  description: "Sign in to the Ceynavera admin dashboard with Supabase Auth."
 };
 
 export default function AdminLoginPage() {

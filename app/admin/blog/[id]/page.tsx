@@ -11,7 +11,7 @@ import type { Tables } from "@/lib/supabase/database.types";
 
 export const metadata: Metadata = {
   title: "Edit Blog Post",
-  description: "Edit and publish a Ceynnamon blog post."
+  description: "Edit and publish a Ceynavera blog post."
 };
 
 type PageProps = { params: Promise<{ id: string }> };

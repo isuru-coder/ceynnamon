@@ -3,12 +3,10 @@
 import { getSiteUrl, hasSupabaseAdminEnv } from "@/lib/env";
 import { type CartItem, type CheckoutCustomer, type ShippingAddress } from "@/lib/commerce/types";
 import {
-  createPayHereCheckoutHash,
-  formatPayHereAmount,
-  getPayHereConfig,
-  hasPayHereEnv,
-  type PayHereFormFields
-} from "@/lib/payhere";
+  createPayPalOrder,
+  hasPayPalEnv,
+  isPayPalSupportedCurrency
+} from "@/lib/paypal";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/database.types";
@@ -23,9 +21,8 @@ export type CheckoutPayload = {
 export type CheckoutResult = {
   ok: boolean;
   orderNumber?: string;
-  payHere?: {
-    actionUrl: string;
-    fields: PayHereFormFields;
+  payPal?: {
+    approvalUrl: string;
   };
   persisted?: boolean;
   message: string;
@@ -41,21 +38,13 @@ function clean(value: string) {
   return value.trim();
 }
 
-function splitName(name: string) {
-  const parts = clean(name).split(/\s+/);
-  const firstName = parts[0] ?? "Customer";
-  const lastName = parts.slice(1).join(" ") || firstName;
-
-  return { firstName, lastName };
-}
-
 function validatePayload(payload: CheckoutPayload) {
   if (!clean(payload.customer.name) || !clean(payload.customer.email)) {
     return "Customer name and email are required.";
   }
 
   if (!clean(payload.customer.phone)) {
-    return "A phone number is required for PayHere checkout.";
+    return "A phone number is required for checkout.";
   }
 
   if (!clean(payload.shippingAddress.line1) || !clean(payload.shippingAddress.city)) {
@@ -93,12 +82,12 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
     };
   }
 
-  if (!hasPayHereEnv()) {
+  if (!hasPayPalEnv()) {
     return {
       ok: false,
       persisted: false,
       message:
-        "PayHere is not configured. Add PAYHERE_MERCHANT_ID and PAYHERE_MERCHANT_SECRET before accepting Sri Lankan online payments."
+        "PayPal is not configured. Add PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET before accepting retail payments."
     };
   }
 
@@ -126,7 +115,6 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
     }
 
     const supabase = createAdminClient();
-    const payHere = getPayHereConfig();
 
     const { data: cart, error: cartError } = await supabase
       .from("carts")
@@ -173,20 +161,21 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
     const quantities = new Map(
       cartItems.map((item) => [item.product.slug, item.quantity])
     );
-    const currency = products[0]?.currency ?? payHere.currency;
+    const currency = products[0]?.currency ?? "USD";
     const mixedCurrency = products.some((product) => product.currency !== currency);
 
     if (mixedCurrency) {
       return {
         ok: false,
-        message: "All PayHere checkout items must use the same currency."
+        message: "All PayPal checkout items must use the same currency."
       };
     }
 
-    if (!["LKR", "USD"].includes(currency)) {
+    if (!isPayPalSupportedCurrency(currency)) {
       return {
         ok: false,
-        message: "PayHere checkout supports LKR or USD retail orders."
+        message:
+          "This order currency is not supported by PayPal. Please use USD pricing for PayPal checkout."
       };
     }
 
@@ -200,13 +189,7 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
     const taxTotal = 0;
     const discountTotal = 0;
     const total = subtotal + shippingTotal + taxTotal - discountTotal;
-    const formattedAmount = formatPayHereAmount(total);
-    const { firstName, lastName } = splitName(payload.customer.name);
-    const address = [payload.shippingAddress.line1, payload.shippingAddress.line2]
-      .map(clean)
-      .filter(Boolean)
-      .join(", ");
-    const siteUrl = getSiteUrl();
+    const siteUrl = getSiteUrl().replace(/\/$/, "");
 
     const { error: orderError } = await supabase.from("orders").insert({
       id: orderId,
@@ -225,7 +208,7 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
       discount_total: discountTotal,
       total,
       notes: payload.notes ? clean(payload.notes) : null,
-      payment_provider: "payhere"
+      payment_provider: "paypal"
     } as never);
 
     if (orderError) {
@@ -257,55 +240,42 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
       throw orderItemsError;
     }
 
-    const hash = createPayHereCheckoutHash({
-      merchantId: payHere.merchantId,
-      orderId: orderNumber,
-      amount: formattedAmount,
+    const payPalOrder = await createPayPalOrder({
+      orderId,
+      orderNumber,
       currency,
-      merchantSecret: payHere.merchantSecret
+      total,
+      items: products.map((product) => ({
+        name: product.name,
+        slug: product.slug,
+        quantity: quantities.get(product.slug) ?? 1,
+        unitAmount: product.price ?? 0
+      })),
+      returnUrl: `${siteUrl}/checkout/success?order=${orderNumber}`,
+      cancelUrl: `${siteUrl}/checkout/cancel?order=${orderNumber}`
     });
 
-    const fields: PayHereFormFields = {
-      merchant_id: payHere.merchantId,
-      return_url: `${siteUrl}/checkout/payhere/success?order=${orderNumber}`,
-      cancel_url: `${siteUrl}/checkout/payhere/failed?order=${orderNumber}`,
-      notify_url: `${siteUrl}/api/payhere/notify`,
-      first_name: firstName,
-      last_name: lastName,
-      email: clean(payload.customer.email),
-      phone: clean(payload.customer.phone),
-      address,
-      city: clean(payload.shippingAddress.city),
-      country: clean(payload.shippingAddress.country),
-      delivery_address: address,
-      delivery_city: clean(payload.shippingAddress.city),
-      delivery_country: clean(payload.shippingAddress.country),
-      order_id: orderNumber,
-      items: `Ceynnamon retail order ${orderNumber}`,
-      currency,
-      amount: formattedAmount,
-      hash,
-      custom_1: orderId,
-      custom_2: "ceynnamon-retail"
-    };
+    const { error: paypalUpdateError } = await supabase
+      .from("orders")
+      .update({
+        paypal_order_id: payPalOrder.id,
+        paypal_status: payPalOrder.status,
+        payment_provider: "paypal"
+      } as never)
+      .eq("id", orderId);
 
-    products.forEach((product, index) => {
-      const itemNumber = index + 1;
-      fields[`item_name_${itemNumber}`] = product.name;
-      fields[`item_number_${itemNumber}`] = product.slug;
-      fields[`amount_${itemNumber}`] = formatPayHereAmount(product.price ?? 0);
-      fields[`quantity_${itemNumber}`] = String(quantities.get(product.slug) ?? 1);
-    });
+    if (paypalUpdateError) {
+      throw paypalUpdateError;
+    }
 
     return {
       ok: true,
       orderNumber,
       persisted: true,
-      payHere: {
-        actionUrl: payHere.actionUrl,
-        fields
+      payPal: {
+        approvalUrl: payPalOrder.approvalUrl
       },
-      message: "Redirecting to PayHere Checkout."
+      message: "Redirecting to PayPal Checkout."
     };
   } catch (error) {
     return {
@@ -314,7 +284,7 @@ export async function createCheckoutOrder(payload: CheckoutPayload): Promise<Che
       message:
         error instanceof Error
           ? error.message
-          : "PayHere checkout failed. Please try again or contact Ceynnamon."
+          : "PayPal checkout failed. Please try again or contact Ceynavera."
     };
   }
 }

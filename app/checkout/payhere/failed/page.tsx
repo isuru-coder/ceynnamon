@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "PayHere Payment Failed",
   description:
-    "Your Ceynnamon PayHere payment was not completed. Your cart is still saved in this browser."
+    "Your Ceynavera PayHere payment was not completed. Your cart is still saved in this browser."
 };
 
 type PayHereFailedPageProps = {

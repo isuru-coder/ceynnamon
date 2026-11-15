@@ -32,7 +32,7 @@ values
     'Ceylon Cinnamon Sticks',
     'ceylon-cinnamon-sticks',
     'Hand-rolled Alba and C5 grade quills with a naturally sweet, delicate aroma.',
-    'Ceynnamon cinnamon sticks are sourced from small Sri Lankan growers and cured for a clean, fragrant cup or simmer. The quills are thin, layered, and easy to break by hand, which is one of the hallmarks of true Ceylon cinnamon.',
+    'Ceynavera cinnamon sticks are sourced from small Sri Lankan growers and cured for a clean, fragrant cup or simmer. The quills are thin, layered, and easy to break by hand, which is one of the hallmarks of true Ceylon cinnamon.',
     (select id from public.categories where slug = 'cinnamon-sticks'),
     'both',
     18.00,
@@ -83,7 +83,7 @@ values
     'Cinnamon Feathering',
     'cinnamon-feathering',
     'Aromatic feathering from trimmed Ceylon cinnamon bark for tea, extracts, and spice blends.',
-    'Cinnamon feathering is the fine bark trim collected during quill preparation. Ceynnamon supplies clean, aromatic feathering for bulk tea houses, extract makers, spice mills, and brands that need dependable Ceylon cinnamon character at scale.',
+    'Cinnamon feathering is the fine bark trim collected during quill preparation. Ceynavera supplies clean, aromatic feathering for bulk tea houses, extract makers, spice mills, and brands that need dependable Ceylon cinnamon character at scale.',
     (select id from public.categories where slug = 'bulk-ingredients'),
     'bulk',
     null,
@@ -123,7 +123,7 @@ select
 from public.products
 join (
   values
-    ('ceylon-cinnamon-sticks', '/images/ceylon-cinnamon-peels.jpg', 'Sri Lankan Ceylon cinnamon peels with a cinnamon cutting knife'),
+    ('ceylon-cinnamon-sticks', '/images/ceynnamon-cinnamon-sticks-pack.png', 'Ceynavera premium Ceylon cinnamon sticks pack with Sri Lankan cinnamon quills'),
     ('ceylon-cinnamon-powder', '/images/ceylon-cinnamon-powder.jpg', 'Ceylon cinnamon powder in a bowl'),
     ('cinnamon-leaf-oil', '/images/cinnamon-leaf-oil.jpg', 'Cinnamon leaf oil bottle'),
     ('cinnamon-feathering', '/images/sri-lanka-cinnamon-peeling.jpg', 'Sri Lankan cinnamon bark being peeled for Ceylon cinnamon production')
@@ -163,7 +163,7 @@ values
     'A Bulk Buyer Checklist for Sri Lankan Cinnamon',
     'bulk-cinnamon-sourcing',
     'Questions to ask before placing a wholesale order, including grade, moisture, packing, traceability, and documentation.',
-    'Bulk cinnamon buying should start with format, grade, target use, packing, lead time, and documentation. Ceynnamon helps buyers align these details before samples are shipped or commercial lots are reserved.',
+    'Bulk cinnamon buying should start with format, grade, target use, packing, lead time, and documentation. Ceynavera helps buyers align these details before samples are shipped or commercial lots are reserved.',
     'Bulk supply',
     true,
     now() - interval '30 days'
@@ -191,7 +191,7 @@ values
     'Amara Jayasinghe',
     'Founder',
     'Morning Ritual Pantry',
-    'The aroma is soft, clean, and unmistakably Ceylon. Ceynnamon feels polished enough for retail and practical enough for sourcing conversations.',
+    'The aroma is soft, clean, and unmistakably Ceylon. Ceynavera feels polished enough for retail and practical enough for sourcing conversations.',
     5,
     true,
     true
@@ -212,7 +212,7 @@ values
   (
     'storefront',
     '{
-      "brandName": "Ceynnamon",
+      "brandName": "Ceynavera",
       "supportEmail": "info@ceynnamonglobal.com",
       "origin": "Sri Lanka",
       "defaultCurrency": "USD"
@@ -235,4 +235,3 @@ on conflict (key) do update set
   description = excluded.description,
   is_public = excluded.is_public,
   updated_at = now();
-

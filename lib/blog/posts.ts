@@ -112,10 +112,10 @@ export const blogPosts: BlogPost[] = [
       },
       {
         id: "how-ceynnamon-helps",
-        heading: "How Ceynnamon helps retail and bulk buyers",
+        heading: "How Ceynavera helps retail and bulk buyers",
         paragraphs: [
-          "Ceynnamon separates retail ordering from bulk quotation so buyers get the right workflow. Retail customers can shop online for Ceylon cinnamon sticks, powder, and selected products with a simple cart experience. Bulk buyers can submit an inquiry with product interest, expected quantity, packaging needs, country, and export or delivery requirements.",
-          "This separation matters because bulk cinnamon supply depends on details that should be confirmed before payment. Grade, format, minimum order quantity, packing style, documentation needs, and delivery expectations all affect a quote. Ceynnamon keeps the public ecommerce experience simple while giving wholesale buyers a clearer path to discuss supply."
+          "Ceynavera separates retail ordering from bulk quotation so buyers get the right workflow. Retail customers can discover the portfolio here and complete their purchase through our dedicated Shopify store. Bulk buyers can submit an inquiry with product interest, expected quantity, packaging needs, country, and export or delivery requirements.",
+          "This separation matters because bulk cinnamon supply depends on details that should be confirmed before payment. Grade, format, minimum order quantity, packing style, documentation needs, and delivery expectations all affect a quote. Ceynavera keeps the public ecommerce experience simple while giving wholesale buyers a clearer path to discuss supply."
         ]
       }
     ],
@@ -125,7 +125,7 @@ export const blogPosts: BlogPost[] = [
     coverImageAlt: "Ceylon cinnamon sticks and powder used to compare Ceylon cinnamon vs cassia",
     publishedAt: "2026-03-18",
     updatedAt: "2026-07-30",
-    authorName: "Ceynnamon Editorial Team",
+    authorName: "Ceynavera Editorial Team",
     readingTime: "8 min read",
     focusKeyword: "Ceylon cinnamon vs cassia",
     seoTitle: "Ceylon Cinnamon vs Cassia: Premium Buyer Guide",
@@ -150,7 +150,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Can bulk buyers request both quills and powder?",
         answer:
-          "Yes. Ceynnamon supports bulk inquiries for quills, powder, cinnamon leaf oil, and cinnamon feathering. Bulk buyers should share product type, quantity, packaging needs, destination, and expected use."
+          "Yes. Ceynavera supports bulk inquiries for quills, powder, cinnamon leaf oil, and cinnamon feathering. Bulk buyers should share product type, quantity, packaging needs, destination, and expected use."
       }
     ],
     relatedProductSlugs: ["ceylon-cinnamon-sticks", "ceylon-cinnamon-powder", "cinnamon-feathering"],
@@ -203,7 +203,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Grading and sorting",
         paragraphs: [
           "Once quills are dried, they can be sorted by format, size, appearance, and intended use. Some lots are better suited to elegant retail packs. Others may be better for food-service, milling, tea, or ingredient applications. Grading allows buyers to match cinnamon to the right product rather than overpaying for the wrong format or under-specifying a premium line.",
-          "For Ceynnamon, grading is also a communication tool. Retail customers need simple product descriptions. Bulk buyers need more practical details, such as grade interest, expected quantity, packaging preference, and destination. Separating those needs keeps the buying experience clear."
+          "For Ceynavera, grading is also a communication tool. Retail customers need simple product descriptions. Bulk buyers need more practical details, such as grade interest, expected quantity, packaging preference, and destination. Separating those needs keeps the buying experience clear."
         ],
         bullets: [
           "Quills are best for visible premium retail and brewing rituals.",
@@ -217,7 +217,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Packaging for retail and bulk",
         paragraphs: [
           "Packaging protects aroma and sets buyer expectation. A small retail pouch or jar needs shelf appeal, clear naming, and practical freshness. Bulk packaging needs to protect the product during handling and transit while matching quantity, destination, and buyer workflow. The same cinnamon can require different packing decisions depending on whether it is sold to a home customer or a commercial buyer.",
-          "Ceynnamon keeps these channels separate. Retail products can move through the online shop and cart. Bulk products move through inquiry and quotation because the order needs more context. This prevents a wholesale buyer from treating a complex supply request like a simple retail checkout."
+          "Ceynavera keeps these channels separate. Retail products move through our dedicated Shopify store. Bulk products move through inquiry and quotation because the order needs more context. This prevents a wholesale buyer from treating a complex supply request like a simple retail checkout."
         ]
       },
       {
@@ -235,7 +235,7 @@ export const blogPosts: BlogPost[] = [
     coverImageAlt: "Sri Lankan cinnamon bark peeling and quill preparation",
     publishedAt: "2026-04-07",
     updatedAt: "2026-07-30",
-    authorName: "Ceynnamon Editorial Team",
+    authorName: "Ceynavera Editorial Team",
     readingTime: "8 min read",
     focusKeyword: "how Ceylon cinnamon quills are made",
     seoTitle: "How Ceylon Cinnamon Quills Are Made",
@@ -297,7 +297,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Moisture and quality requirements",
         paragraphs: [
           "Moisture expectations, aroma, cleanliness, and physical condition all influence buyer satisfaction. For cinnamon quills, buyers may care about appearance, breakage, color, and structure. For powder, they may care about texture, aroma, and packing freshness. For feathering, they may care about aromatic character and suitability for tea or extraction.",
-          "Ceynnamon avoids making claims such as certified, organic, lab-tested, or export-approved unless those details are confirmed for a specific lot or CMS record. That honesty is important. Premium buyers need practical quality discussion, not unsupported labels. If a buyer requires documents or tests, those should be discussed before quotation."
+          "Ceynavera avoids making claims such as certified, organic, lab-tested, or export-approved unless those details are confirmed for a specific lot or CMS record. That honesty is important. Premium buyers need practical quality discussion, not unsupported labels. If a buyer requires documents or tests, those should be discussed before quotation."
         ]
       },
       {
@@ -320,7 +320,7 @@ export const blogPosts: BlogPost[] = [
         id: "export-and-delivery",
         heading: "Export and delivery discussion",
         paragraphs: [
-          "International buyers should share destination country, expected delivery timeline, preferred shipping method, and any import requirements they already know. Ceynnamon's target markets include Sri Lanka, the USA, UAE, Malaysia, Australia, and New Zealand, but each buyer should still confirm their own market needs before ordering.",
+          "International buyers should share destination country, expected delivery timeline, preferred shipping method, and any import requirements they already know. Ceynavera's target markets include Sri Lanka, the USA, UAE, Malaysia, Australia, and New Zealand, but each buyer should still confirm their own market needs before ordering.",
           "Delivery discussions should happen before payment because freight, lead time, documents, and packing can change the quote. A clear inquiry helps the supplier respond with a more realistic path instead of a vague price."
         ]
       },
@@ -328,7 +328,7 @@ export const blogPosts: BlogPost[] = [
         id: "payment-and-quotation",
         heading: "Payment and quotation process",
         paragraphs: [
-          "Retail and bulk payments should stay separate. Retail customers can use cart and online payment for eligible products. Bulk buyers should use the request quote workflow because quantity, packing, destination, and documentation can change the commercial terms.",
+          "Retail and bulk payments should stay separate. Retail customers complete eligible product purchases through our Shopify store. Bulk buyers should use the request quote workflow because quantity, packing, destination, and documentation can change the commercial terms.",
           "A good bulk inquiry includes buyer name, company, email, phone or WhatsApp, country, product interest, expected quantity, packaging requirement, delivery or export requirement, and message. That gives the supplier enough context to respond professionally."
         ],
         bullets: [
@@ -354,7 +354,7 @@ export const blogPosts: BlogPost[] = [
     coverImageAlt: "Sri Lankan Ceylon cinnamon bark prepared for bulk sourcing",
     publishedAt: "2026-05-22",
     updatedAt: "2026-07-30",
-    authorName: "Ceynnamon Editorial Team",
+    authorName: "Ceynavera Editorial Team",
     readingTime: "9 min read",
     focusKeyword: "bulk Ceylon cinnamon supplier Sri Lanka",
     seoTitle: "Bulk Ceylon Cinnamon Supplier Sri Lanka Checklist",

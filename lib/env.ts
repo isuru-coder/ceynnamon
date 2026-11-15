@@ -1,5 +1,5 @@
 export function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://ceynnamonglobal.com";
+  return process.env.NEXT_PUBLIC_SITE_URL ?? "https://ceynavera.com";
 }
 
 export function hasSupabaseEnv() {

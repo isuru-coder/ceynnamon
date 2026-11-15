@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Checkout Cancelled",
   description:
-    "Your Ceynnamon Stripe Checkout session was cancelled. Your cart is still saved in this browser."
+    "Your Ceynavera PayPal checkout was cancelled. Your cart is still saved in this browser."
 };
 
 type CancelPageProps = {
