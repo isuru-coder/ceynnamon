@@ -1,0 +1,14 @@
+   ▲ Next.js 15.5.21 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.8.136:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+Creating turbopack project { dir: 'D:\\Projects\\personal\\ceynnamon', testMode: true }
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 3.4s
+ ✓ Ready in 42.7s
+ ○ Compiling / ...
+ ✓ Compiled / in 62.8s
+ GET / 200 in 69080ms
+ GET / 200 in 1108ms

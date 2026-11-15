@@ -1,0 +1,36 @@
+   ▲ Next.js 15.5.21 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.8.136:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+Creating turbopack project { dir: 'D:\\Projects\\personal\\ceynnamon', testMode: true }
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 5.6s
+ ✓ Ready in 77.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 76.3s
+ GET / 200 in 83562ms
+ GET / 200 in 19129ms
+ ○ Compiling /cart ...
+ GET / 200 in 4251ms
+ ✓ Compiled /cart in 22s
+ GET /bulk-supply 200 in 23891ms
+ GET /cart 307 in 28033ms
+ GET /shop 200 in 31050ms
+ GET /shop/heritage-ceylon-cinnamon-sticks 200 in 33609ms
+ GET /shop 200 in 10328ms
+ ✓ Compiled in 3.1s
+ GET /shop 200 in 1650ms
+ GET / 200 in 4371ms
+ ○ Compiling /bulk-supply ...
+ ✓ Compiled /bulk-supply in 543ms
+ GET /bulk-supply 200 in 2444ms
+ ○ Compiling /about ...
+ ✓ Compiled /about in 6.6s
+ GET /about 200 in 7396ms
+ GET /about 200 in 1590ms
+ GET / 200 in 2010ms
+ GET / 200 in 2279ms
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 27.9s
