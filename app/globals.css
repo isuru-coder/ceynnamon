@@ -46,26 +46,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.heritage-grid {
-  background-image:
-    linear-gradient(rgba(91, 47, 33, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(91, 47, 33, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
-}
-
-.product-float {
-  animation: product-float 7s ease-in-out infinite;
-}
-
-@keyframes product-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.4deg); }
-  50% { transform: translate3d(0, -12px, 0) rotate(0.4deg); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .product-float { animation: none; }
 }
 
 ::selection {

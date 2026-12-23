@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { shopifyCollectionUrl } from "@/lib/shopify";
 import { cn } from "@/lib/utils";
@@ -22,9 +22,15 @@ export function MobileMenu({ items }: MobileMenuProps) {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (!isOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") { setIsOpen(false); document.getElementById("menu-toggle")?.focus(); }
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
 
     return () => {
+      document.removeEventListener("keydown", closeOnEscape);
       document.body.style.overflow = "";
     };
   }, [isOpen]);
@@ -33,7 +39,9 @@ export function MobileMenu({ items }: MobileMenuProps) {
     <div className="lg:hidden">
       <Button
         type="button"
-        variant="secondary"
+        id="menu-toggle"
+        variant="outline"
+        className="rounded-full border-[#636b5a] bg-transparent text-white hover:bg-[#34432e] hover:text-white"
         size="icon"
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
@@ -49,7 +57,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
             <motion.button
               type="button"
               aria-label="Close mobile menu"
-              className="fixed inset-0 top-[5.25rem] z-40 bg-cinnamon-900/35 backdrop-blur-[2px]"
+              className="fixed inset-0 top-[4.25rem] min-[761px]:top-[4.75rem] z-40 bg-cinnamon-900/35 backdrop-blur-[2px]"
               initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0 }}
@@ -59,7 +67,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
             <motion.nav
               id="mobile-navigation"
               aria-label="Mobile navigation"
-              className="fixed inset-x-0 top-[5.25rem] z-50 border-b bg-[#fbf6ef] shadow-premium"
+              className="fixed inset-x-0 max-h-[calc(100dvh-4.75rem)] overflow-auto top-[4.25rem] min-[761px]:top-[4.75rem] z-50 border-b bg-[#f6f4eb] shadow-premium"
               initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
@@ -78,7 +86,6 @@ export function MobileMenu({ items }: MobileMenuProps) {
                       )}
                     >
                       {item.label}
-                      <ArrowRight className="h-4 w-4 text-gold-500" />
                     </Link>
                   ))}
                 </div>

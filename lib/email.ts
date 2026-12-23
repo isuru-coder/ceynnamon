@@ -1,4 +1,5 @@
 import "server-only";
+import { contactEmail } from "@/lib/contact";
 
 type EmailInput = {
   to: string | string[];
@@ -9,29 +10,13 @@ type EmailInput = {
 };
 
 export function hasEmailEnv() {
-  return Boolean(
-    process.env.RESEND_API_KEY &&
-      process.env.EMAIL_FROM &&
-      process.env.ADMIN_NOTIFICATION_EMAIL
-  );
-}
-
-export function getAdminNotificationEmail() {
-  const email = process.env.ADMIN_NOTIFICATION_EMAIL;
-
-  if (!email) {
-    throw new Error("Missing ADMIN_NOTIFICATION_EMAIL");
-  }
-
-  return email;
+  return Boolean(process.env.RESEND_API_KEY);
 }
 
 export async function sendEmail(input: EmailInput) {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
-
-  if (!apiKey || !from) {
-    throw new Error("Missing RESEND_API_KEY or EMAIL_FROM");
+  if (!apiKey) {
+    throw new Error("Missing RESEND_API_KEY");
   }
 
   const response = await fetch("https://api.resend.com/emails", {
@@ -41,7 +26,7 @@ export async function sendEmail(input: EmailInput) {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      from,
+      from: `Ceynavera <${contactEmail}>`,
       to: input.to,
       subject: input.subject,
       html: input.html,

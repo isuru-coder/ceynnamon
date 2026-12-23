@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { BulkSupplyClient } from "@/components/bulk/bulk-supply-client";
 import { PageHero } from "@/components/commerce/page-hero";
 import { SectionHeading } from "@/components/commerce/section-heading";
+import { whatsappMessages, whatsappUrl } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Bulk Ceylon Cinnamon Supply",
@@ -15,17 +16,24 @@ export default function BulkSupplyPage() {
     <>
       <PageHero
         eyebrow="Bulk supply"
-        title="Wholesale and export Ceylon cinnamon for serious buyers."
+        title="Ceylon cinnamon for trade."
         copy="Ceynavera supports tea brands, spice companies, wellness labels, food manufacturers, distributors, and private label partners with Sri Lankan Ceylon cinnamon formats prepared for commercial supply."
-        imageSrc="/images/ceynavera-leaf-oil.png"
-        imageAlt="Ceynavera cinnamon leaf oil retail and commercial formats"
+        imageSrc="/images/ceynavera-craft-process.png"
+        imageAlt="Illustration of cinnamon quills being prepared for grading"
         imagePosition="center"
-      />
+      >
+        <div className="flex flex-wrap gap-3">
+          <a className="house-button brass" href="#bulk-inquiry-form">Request a sample or quote</a>
+          <a className="house-button glass" href={whatsappUrl(whatsappMessages.bulk)} target="_blank" rel="noreferrer">
+            <MessageCircle className="mr-2 inline h-4 w-4" /> WhatsApp for bulk
+          </a>
+        </div>
+      </PageHero>
 
       <section className="container py-16">
         <SectionHeading
           eyebrow="Wholesale process"
-          title="Clear sampling, quoting, packing, and export coordination."
+          title="From sample to shipment."
           copy="Bulk cinnamon supply works best when format, grade, packaging, destination, and documentation are aligned before a commercial quote. Our inquiry process captures the details needed to recommend the right path."
         />
         <div className="mt-10 grid gap-5 md:grid-cols-4">

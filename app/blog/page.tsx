@@ -140,17 +140,17 @@ export default function BlogPage() {
       />
       <PageHero
         eyebrow="Journal"
-        title="Better cinnamon knowledge for thoughtful buyers."
+        title="The cinnamon journal."
         copy="Practical notes on Ceylon cinnamon, sourcing, grade selection, bulk purchasing, and everyday rituals. Written for customers who care about what is actually in the pack."
-        imageSrc="/images/ceylon-cinnamon-powder.jpg"
-        imageAlt="Fine Ceylon cinnamon powder for cinnamon education and recipes"
+        imageSrc="/images/spice-cinnamon-hero.jpg"
+        imageAlt="Cinnamon bark and a scoop of fragrant ground cinnamon"
         imagePosition="center"
       />
 
       <section className="container py-16">
         <SectionHeading
           eyebrow="Ceylon cinnamon education"
-          title="Original buyer guides for retail shoppers and wholesale cinnamon sourcing teams."
+          title="Guides for the kitchen and the buying desk."
           copy="Use these guides to understand true Ceylon cinnamon from Sri Lanka, compare product formats, and choose the right next step: our Shopify store for retail orders or a quote request for bulk supply."
           action={
             <div className="flex flex-wrap gap-3">

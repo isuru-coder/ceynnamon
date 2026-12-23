@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, MessageSquare, Phone } from "lucide-react";
 import { PageHero } from "@/components/commerce/page-hero";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ContactForm } from "@/components/site/contact-form";
+import { contactEmail, whatsappMessages, whatsappUrl } from "@/lib/contact";
 
 const contactAddress =
   "No 230, Near Junior School, Yatagala, Uragasmanhandiya, Karandeniya, Sri Lanka";
@@ -22,7 +23,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Tell us what kind of cinnamon supply you need."
+        title="Talk to our cinnamon house."
         copy="Whether you are buying for your kitchen, a specialty store, a tea blend, or a food manufacturing program, share the details and we will guide you toward the right Ceylon cinnamon format."
         imageSrc="/images/ceynavera-leaf-oil.png"
         imageAlt="Cinnamon leaf oil bottle for Ceynavera inquiries"
@@ -30,25 +31,24 @@ export default function ContactPage() {
       />
 
       <section className="container grid gap-8 py-20 md:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-md border bg-white p-7 shadow-sm">
+        <div className="border-t border-cinnamon-300 pt-6">
           <h2 className="font-display text-3xl text-cinnamon-900">
             Contact details
           </h2>
           <div className="mt-6 space-y-5 text-sm text-muted-foreground">
             {[
-              [Mail, "info@ceynnamonglobal.com"],
-              [Phone, "+94 765 477 557 / +94 717 402 537"],
-              [MapPin, contactAddress],
-              [
-                MessageSquare,
-                "Retail, wholesale, private label, and export inquiries",
-              ],
-            ].map(([Icon, text]) => (
-              <div key={text as string} className="flex items-start gap-3">
+              { icon: Mail, text: contactEmail, href: `mailto:${contactEmail}` },
+              { icon: Phone, text: "+94 765 477 557 / +94 717 402 537" },
+              { icon: MapPin, text: contactAddress },
+              { icon: MessageSquare, text: "Retail, wholesale, private label, and export inquiries" },
+            ].map(({ icon: Icon, text, href }) => (
+              <div key={text} className="flex items-start gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-100 text-cinnamon-800">
                   <Icon className="h-4 w-4" />
                 </span>
-                <span className="leading-6">{text as string}</span>
+                <span className="leading-6">
+                  {href ? <a className="underline" href={href}>{text}</a> : text}
+                </span>
               </div>
             ))}
           </div>
@@ -68,28 +68,21 @@ export default function ContactPage() {
               <MapPin className="ml-2 h-4 w-4" />
             </a>
           </Button>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Button asChild className="w-full bg-[#168c48] text-white hover:bg-[#11763b]">
+              <a href={whatsappUrl(whatsappMessages.retail)} target="_blank" rel="noreferrer">
+                <MessageCircle className="mr-2 h-4 w-4" /> Retail WhatsApp
+              </a>
+            </Button>
+            <Button asChild variant="secondary" className="w-full">
+              <a href={whatsappUrl(whatsappMessages.business)} target="_blank" rel="noreferrer">
+                <MessageCircle className="mr-2 h-4 w-4" /> Business WhatsApp
+              </a>
+            </Button>
+          </div>
         </div>
 
-        <form className="rounded-md border bg-white p-7 shadow-sm">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Input placeholder="Full name" aria-label="Full name" />
-            <Input placeholder="Company" aria-label="Company" />
-            <Input
-              type="email"
-              placeholder="Email address"
-              aria-label="Email address"
-            />
-            <Input placeholder="Order type" aria-label="Order type" />
-          </div>
-          <textarea
-            className="mt-4 min-h-36 w-full rounded-md border border-input bg-white px-3 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            placeholder="Tell us about product format, estimated volume, market, packing needs, or retail question."
-            aria-label="Message"
-          />
-          <Button className="mt-4" type="submit">
-            Send inquiry
-          </Button>
-        </form>
+        <ContactForm />
       </section>
     </>
   );

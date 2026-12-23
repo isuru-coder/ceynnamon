@@ -11,9 +11,9 @@ const config = {
   theme: {
     container: {
       center: true,
-      padding: "1rem",
+      padding: { DEFAULT: "1.25rem", md: "3rem", xl: "4rem" },
       screens: {
-        "2xl": "1180px"
+        "2xl": "1510px"
       }
     },
     extend: {
@@ -54,19 +54,19 @@ const config = {
         cinnamon: {
           50: "#fbf6f1",
           100: "#f1e4d6",
-          200: "#dfc0a3",
+          200: "#cfcebc",
           300: "#c79068",
           400: "#ad6b3d",
           500: "#8d4d2c",
           600: "#733b25",
-          700: "#5b2f21",
-          800: "#42231a",
-          900: "#2c1812"
+          700: "#3b4634",
+          800: "#293325",
+          900: "#182016"
         },
         gold: {
           100: "#f8efd8",
           300: "#d8b96a",
-          500: "#ae8234"
+          500: "#7e6638"
         },
         leaf: {
           100: "#e6eee4",

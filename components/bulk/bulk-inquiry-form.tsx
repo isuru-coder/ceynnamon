@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { submitBulkInquiryAction, type BulkInquiryPayload, type BulkInquiryResult } from "@/app/bulk-supply/actions";
 import { bulkSupplyProducts } from "@/lib/bulk";
+import { contactEmail } from "@/lib/contact";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -91,6 +92,11 @@ export function BulkInquiryForm({ selectedProduct }: BulkInquiryFormProps) {
         {result ? (
           <p className={`mt-4 rounded-md px-4 py-3 text-sm ${result.ok ? "bg-leaf-100 text-leaf-700" : "bg-destructive/5 text-destructive"}`}>
             {result.message}
+            {result.emailDraftUrl && (
+              <a className="mt-2 block underline" href={result.emailDraftUrl}>
+                Email this inquiry to {contactEmail}
+              </a>
+            )}
           </p>
         ) : null}
         <Button className="mt-5" onClick={submit} disabled={isPending}>

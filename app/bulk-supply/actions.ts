@@ -1,7 +1,8 @@
 "use server";
 
 import { hasSupabaseAdminEnv, hasSupabaseEnv } from "@/lib/env";
-import { getAdminNotificationEmail, hasEmailEnv, sendEmail } from "@/lib/email";
+import { contactEmail } from "@/lib/contact";
+import { hasEmailEnv, sendEmail } from "@/lib/email";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { submitBulkInquiry } from "@/lib/supabase/queries";
 
@@ -22,6 +23,7 @@ export type BulkInquiryResult = {
   ok: boolean;
   message: string;
   inquiryId?: string;
+  emailDraftUrl?: string;
 };
 
 function clean(value: string) {
@@ -76,6 +78,14 @@ function inquiryRows(payload: BulkInquiryPayload) {
   ];
 }
 
+function inquiryDraftUrl(payload: BulkInquiryPayload, inquiryId?: string) {
+  const subject = `Ceynavera bulk inquiry · ${clean(payload.productInterest)}`;
+  const lines = inquiryRows(payload).map(([label, value]) => `${label}: ${value}`);
+  if (inquiryId) lines.push(`Inquiry reference: ${inquiryId}`);
+
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+}
+
 function tableHtml(payload: BulkInquiryPayload) {
   return `<table cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:14px">${inquiryRows(payload)
     .map(
@@ -90,7 +100,6 @@ async function sendInquiryEmails(payload: BulkInquiryPayload, inquiryId: string)
     return false;
   }
 
-  const adminEmail = getAdminNotificationEmail();
   const customerHtml = `
     <div style="font-family:Arial,sans-serif;color:#2c1812">
       <h1 style="font-family:Georgia,serif;color:#5b2f21">We received your Ceynavera bulk inquiry</h1>
@@ -110,10 +119,10 @@ async function sendInquiryEmails(payload: BulkInquiryPayload, inquiryId: string)
       to: clean(payload.email),
       subject: "Ceynavera received your bulk inquiry",
       html: customerHtml,
-      replyTo: adminEmail
+      replyTo: contactEmail
     }),
     sendEmail({
-      to: adminEmail,
+      to: contactEmail,
       subject: `New bulk inquiry: ${clean(payload.productInterest)}`,
       html: adminHtml,
       replyTo: clean(payload.email)
@@ -138,7 +147,8 @@ export async function submitBulkInquiryAction(
   if (!hasSupabaseEnv()) {
     return {
       ok: false,
-      message: "Supabase is not configured. Add Supabase environment variables to save inquiries."
+      message: "Please send your inquiry from your email app.",
+      emailDraftUrl: inquiryDraftUrl(payload)
     };
   }
 
@@ -181,14 +191,16 @@ export async function submitBulkInquiryAction(
       inquiryId: inquiry.id,
       message: emailSent
         ? "Inquiry saved. Confirmation and admin notification emails were sent."
-        : "Inquiry saved. Email is not configured or could not be sent, so the team should follow up from the admin dashboard."
+        : "Your inquiry is saved. You can also email a copy directly to our team.",
+      emailDraftUrl: emailSent ? undefined : inquiryDraftUrl(payload, inquiry.id)
     };
   } catch (error) {
     console.error("Bulk inquiry save failed", error);
 
     return {
       ok: false,
-      message: errorMessage(error)
+      message: errorMessage(error),
+      emailDraftUrl: inquiryDraftUrl(payload)
     };
   }
 }

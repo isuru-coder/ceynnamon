@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { ProductImageZoom } from "@/components/commerce/product-image-zoom";
 import {
   getStorefrontProductBySlug,
@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { shopifyProductUrl } from "@/lib/shopify";
+import { whatsappMessages, whatsappUrl } from "@/lib/contact";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -53,7 +54,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <section className="container grid gap-10 py-10 md:grid-cols-[minmax(0,1.08fr)_0.92fr] md:py-20">
+      <section className="product-detail-intro">
+        <div className="house-wrap grid items-center gap-8 py-10 md:grid-cols-[minmax(0,1.08fr)_0.92fr] md:gap-14 md:py-16">
         <ProductImageZoom
           src={product.image}
           alt={product.imageAlt}
@@ -61,19 +63,19 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           priority
         />
         <div className="self-center">
-          <Button asChild variant="ghost" className="mb-5 px-0 text-muted-foreground hover:bg-transparent">
+          <Button asChild variant="ghost" className="mb-5 flex w-fit px-0 text-white/70 hover:bg-transparent hover:text-white">
             <Link href="/shop">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to products
             </Link>
           </Button>
-          <Badge className="mb-5 border-gold-300/70 bg-white/80 text-cinnamon-700">
+          <Badge className="mb-3 border-white/25 bg-transparent text-gold-300">
             {product.category}
           </Badge>
-          <h1 className="font-display text-5xl leading-tight text-cinnamon-900 md:text-6xl">
+          <h1 className="font-display text-6xl leading-[.98] text-white md:text-7xl">
             {product.name}
           </h1>
-          <p className="mt-5 text-lg leading-8 text-muted-foreground">
+          <p className="mt-5 text-lg leading-8 text-white/75">
             {product.description}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -82,17 +84,25 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {product.weight}
               </p>
             ) : null}
-            <p className="text-sm text-muted-foreground">Retail checkout is handled securely by Shopify.</p>
+            <p className="text-sm text-white/70">Retail checkout is handled securely by Shopify.</p>
           </div>
-          <Button asChild size="lg" className="mt-8 w-full rounded-full sm:w-auto">
-            <a href={shopifyProductUrl(product.slug)} target="_blank" rel="noreferrer">
-              Shop this product <ArrowUpRight className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="rounded-full bg-[#d6b27c] text-cinnamon-900 hover:bg-[#e7c999]">
+              <a href={shopifyProductUrl(product.slug)} target="_blank" rel="noreferrer">
+                Shop this product <ArrowUpRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full border-white/40 bg-transparent text-white hover:bg-white hover:text-cinnamon-900">
+              <a href={whatsappUrl(whatsappMessages.retail)} target="_blank" rel="noreferrer">
+                <MessageCircle className="mr-2 h-4 w-4" /> Ask on WhatsApp
+              </a>
+            </Button>
+          </div>
+        </div>
         </div>
       </section>
 
-      <section className="container grid gap-6 pb-20 md:grid-cols-3">
+      <section className="house-wrap grid gap-6 py-16 md:grid-cols-3">
         <Card className="md:col-span-2">
           <CardContent className="p-7">
             <h2 className="font-display text-3xl text-cinnamon-900">Tasting and use notes</h2>

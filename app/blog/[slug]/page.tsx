@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, ShoppingBag, Truck } from "lucide-react";
+import { PageHero } from "@/components/commerce/page-hero";
 import { ProductCard } from "@/components/commerce/product-card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -268,52 +268,14 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       />
 
       <article>
-        <section className="relative isolate overflow-hidden bg-[#f5ecde]">
-          <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block">
-            <Image
-              src={post.coverImage}
-              alt={post.coverImageAlt}
-              fill
-              priority
-              className="object-cover opacity-[0.85]"
-              sizes="58vw"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,#f5ecde_0%,rgba(245,236,222,0.76)_35%,rgba(245,236,222,0.08)_100%)]" />
-          </div>
-          <div className="container relative z-10 py-10 md:py-16">
-            <nav aria-label="Breadcrumb" className="mb-10 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <Link href="/" className="hover:text-cinnamon-800">Home</Link>
-              <ChevronRight className="h-4 w-4" />
-              <Link href="/blog" className="hover:text-cinnamon-800">Blog</Link>
-              <ChevronRight className="h-4 w-4" />
-              <span className="text-cinnamon-800">{post.category}</span>
-            </nav>
-            <div className="max-w-3xl">
-              <div className="flex flex-wrap items-center gap-3">
-                <Badge className="border-gold-300/70 bg-white text-cinnamon-800">{post.category}</Badge>
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                  {formatDate(post.publishedAt)} | {post.readingTime}
-                </span>
-              </div>
-              <h1 className="mt-6 font-display text-4xl leading-tight text-cinnamon-900 sm:text-5xl md:text-6xl lg:text-7xl">
-                {post.title}
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">
-                {post.excerpt}
-              </p>
-            </div>
-            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-md border bg-cinnamon-50 shadow-premium md:hidden">
-              <Image
-                src={post.coverImage}
-                alt={post.coverImageAlt}
-                fill
-                priority
-                className="object-cover"
-                sizes="100vw"
-              />
-            </div>
-          </div>
-        </section>
+        <PageHero eyebrow={post.category} title={post.title} copy={post.excerpt}
+          imageSrc={post.coverImage} imageAlt={post.coverImageAlt}>
+          <p className="text-sm text-[#c9c9b6]">{formatDate(post.publishedAt)} ? {post.readingTime}</p>
+          <nav aria-label="Breadcrumb" className="mt-5 flex flex-wrap items-center gap-2 text-sm text-white/80">
+            <Link href="/">Home</Link><ChevronRight className="h-4 w-4" />
+            <Link href="/blog">Journal</Link><ChevronRight className="h-4 w-4" /><span>{post.category}</span>
+          </nav>
+        </PageHero>
 
         <div className="container grid gap-10 py-14 lg:grid-cols-[260px_1fr] lg:py-20">
           <aside className="hidden lg:block">
